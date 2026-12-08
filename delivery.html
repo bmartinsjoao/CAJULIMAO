@@ -26,28 +26,40 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html" data-topic>
-        <img src="assets/logo.png" alt="" width="42" height="42">
-        <span>Boteco Caju Limão</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Principal">
-        <a href="cardapio.html" data-topic>Cardápio</a>
-        <a href="unidades.html" data-topic>Unidades e reservas</a>
-        <a href="#top" aria-current="page">Delivery</a>
-        <a href="eventos.html" data-topic>Eventos</a>
-        <a href="contato.html" data-topic>Contato</a>
-      </nav>
-      <details class="mobile-nav" id="menu-movel">
-        <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
-        <nav class="mobile-links" aria-label="Principal">
-          <a href="cardapio.html" data-topic>Cardápio</a>
-          <a href="unidades.html" data-topic>Unidades e reservas</a>
-          <a href="#top" aria-current="page">Delivery</a>
-          <a href="eventos.html" data-topic>Eventos</a>
-          <a href="contato.html" data-topic>Contato</a>
+    <div class="wrap card-nav">
+      <details class="card-nav-menu">
+        <summary class="card-nav-toggle" aria-label="Menu principal" aria-controls="nav-topicos">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </summary>
+        <nav class="card-nav-panel" id="nav-topicos" aria-label="Principal">
+          <div class="card-nav-card">
+            <p class="card-nav-label">Comer e beber</p>
+            <ul class="card-nav-links">
+              <li><a href="cardapio.html" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Cardápio</a></li>
+              <li><a href="#top" aria-current="page"><span class="card-nav-arrow" aria-hidden="true">↗</span>Delivery</a></li>
+            </ul>
+          </div>
+          <div class="card-nav-card">
+            <a class="card-nav-label" href="unidades.html" data-topic>Unidades e reservas</a>
+            <ul class="card-nav-links">
+              <li><a href="unidades.html#asa-norte" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Asa Norte</a></li>
+              <li><a href="unidades.html#sudoeste" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Sudoeste</a></li>
+            </ul>
+          </div>
+          <div class="card-nav-card">
+            <p class="card-nav-label">Fale com a casa</p>
+            <ul class="card-nav-links">
+              <li><a href="eventos.html" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Eventos</a></li>
+              <li><a href="contato.html" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Contato</a></li>
+            </ul>
+          </div>
         </nav>
       </details>
+      <a class="brand" href="index.html" data-topic aria-label="Boteco Caju Limão">
+        <img src="assets/logo.png" alt="" width="40" height="40">
+        <span>Boteco Caju Limão</span>
+      </a>
+      <a class="card-nav-reserve" href="unidades.html" data-topic>Reservar mesa</a>
     </div>
   </header>
 
