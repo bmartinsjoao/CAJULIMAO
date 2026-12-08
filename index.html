@@ -20,6 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,750;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="home.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -124,14 +125,54 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Boteco em Brasília</p>
-          <h1 id="titulo">Caju e limão, botequim de verdade.</h1>
+          <h1 id="titulo" data-split-text>Caju e limão, botequim de verdade.</h1>
           <p class="hero-intro">Petiscos pra dividir, chopp gelado e uma mesa à sua espera na Asa Norte ou no Sudoeste.</p>
           <div class="actions">
             <a class="button button-warm" href="cardapio.html" data-topic>Ver cardápio</a>
             <a class="button button-light-outline" href="unidades.html" data-topic>Fazer reserva</a>
           </div>
+          <a class="hero-gallery-link" href="#galeria-caju">Conheça o boteco <span aria-hidden="true">↓</span></a>
         </div>
         <img class="hero-image" src="assets/hero.jpg" alt="Fachada do Boteco Caju Limão iluminada à noite" width="1400" height="1330" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="home-gallery" aria-labelledby="galeria-caju">
+      <div class="wrap">
+        <h2 class="home-gallery-title" id="galeria-caju" tabindex="-1" data-split-text>Por dentro do Caju Limão</h2>
+        <div class="gallery-stack">
+          <figure class="gallery-card gallery-card-food">
+            <div class="gallery-photos">
+              <img src="assets/home/pururuca.webp" alt="Barriga à pururuca com gomos de limão num prato do Caju" width="1560" height="820" loading="lazy" decoding="async">
+              <img src="assets/home/pipoca-de-coracao.webp" alt="Pipoca de coração com cebolinha numa panelinha de ferro" width="1280" height="853" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Petiscos pra dividir</h3>
+              <p>Barriga à pururuca e pipoca de coração</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card-drinks">
+            <div class="gallery-photos">
+              <img src="assets/home/drinks.webp" alt="Quatro drinks coloridos nas jarrinhas do Caju Limão" width="1560" height="820" loading="lazy" decoding="async">
+              <img src="assets/home/drink-da-casa.webp" alt="Drink dourado com gelo, folhas frescas e limão" width="896" height="1300" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Drinks da casa</h3>
+              <p>Caipis de frutas e drinks autorais</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card gallery-card-facade">
+            <div class="gallery-photos">
+              <img src="assets/home/fachada.webp" alt="Fachada do Boteco Caju Limão de dia, com mesas ao ar livre" width="1680" height="1119" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Boteco em Brasília</h3>
+              <p>Asa Norte e Sudoeste</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   </main>
