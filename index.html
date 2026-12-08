@@ -1,193 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Boteco Caju Limão — Cardápio, reservas e delivery</title>
-<meta name="claude:search" content="Site do Boteco Caju Limão, um boteco em Brasília com unidades na Asa Norte e no Sudoeste. Traz cardápio digital, reserva de mesa, pedido por delivery (iFood e 99Food), espaço para eventos, mapa das unidades no DF e contato pelo WhatsApp. Visual verde-escuro com acentos em cor de caju, tipografia serifada de letreiro de boteco.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boteco Caju Limão em Brasília | Cardápio e reservas</title>
+  <meta name="description" content="Conheça o Boteco Caju Limão em Brasília. Veja o cardápio, reserve na Asa Norte ou no Sudoeste, consulte horários e organize seu evento.">
+  <meta name="theme-color" content="#16290f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Boteco Caju Limão">
+  <meta property="og:title" content="Boteco Caju Limão em Brasília">
+  <meta property="og:description" content="Cardápio, reservas, eventos e delivery na Asa Norte e no Sudoeste.">
+  <meta property="og:image" content="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg">
+  <meta property="og:image:alt" content="Boteco Caju Limão no Sudoeste">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,750&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Restaurant",
+        "@id": "#asa-norte",
+        "name": "Boteco Caju Limão Asa Norte",
+        "servesCuisine": "Brasileira",
+        "telephone": "+55 61 99123-5072",
+        "hasMenu": {"@id": "#cardapio"},
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "CLN 202, Bloco A, Loja 3, Asa Norte",
+          "addressLocality": "Brasília",
+          "addressRegion": "DF",
+          "postalCode": "70832-515",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday"], "opens": "11:30", "closes": "00:00"},
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "11:30", "closes": "01:00"},
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:30", "closes": "22:30"}
+        ]
+      },
+      {
+        "@type": "Restaurant",
+        "@id": "#sudoeste",
+        "name": "Boteco Caju Limão Sudoeste",
+        "servesCuisine": "Brasileira",
+        "telephone": "+55 61 99123-5072",
+        "hasMenu": {"@id": "#cardapio"},
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "SIG Quadra 8, Lote 22, Setor de Indústrias Gráficas",
+          "addressLocality": "Brasília",
+          "addressRegion": "DF",
+          "postalCode": "70610-480",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday"], "opens": "11:30", "closes": "00:00"},
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "11:30", "closes": "01:00"},
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:30", "closes": "22:30"}
+        ]
+      },
+      {
+        "@type": "Menu",
+        "@id": "#cardapio",
+        "name": "Cardápio do Boteco Caju Limão"
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-
-<div id="preload">
-  <div class="pl-mark"><span></span><span></span><span></span><span></span></div>
-  <div class="pl-word">Caju Limão</div>
-  <div class="pl-bar"><i></i></div>
-</div>
-
-<header id="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="#top"><img src="assets/logo.png" alt="Boteco Caju Limão"> Boteco Caju Limão</a>
-    <ul class="navlinks">
-      <li><a href="#cardapio">Cardápio</a></li>
-      <li><a href="#reserva">Reserva</a></li>
-      <li><a href="#delivery">Delivery</a></li>
-      <li><a href="#unidades">Unidades</a></li>
-      <li><a href="#eventos">Eventos</a></li>
-    </ul>
-    <a class="btn btn-cashew navcta" href="https://wa.me/5561991235072?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20falar%20com%20o%20atendimento%20do%20*Boteco%20Caju%20Lim%C3%A3o*." target="_blank" rel="noopener">Fale conosco</a>
-    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+<body id="top">
+  <div class="site-preloader" id="site-preloader" hidden>
+    <div class="site-preloader-brand" aria-hidden="true">
+      <div class="site-preloader-text">BOTECO CAJU LIMÃO • BOTECO CAJU LIMÃO •</div>
+      <img class="site-preloader-logo" src="assets/logo.png" alt="" width="160" height="160">
+    </div>
+    <p class="site-preloader-status" role="status">Carregando o Boteco Caju Limão</p>
   </div>
-</header>
+  <script>
+    (() => {
+      const loader = document.getElementById('site-preloader');
+      const ring = loader.querySelector('.site-preloader-text');
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const letters = Array.from(ring.textContent + ' ');
 
-<div id="mmenu">
-  <a href="#cardapio">Cardápio</a>
-  <a href="#reserva">Reserva</a>
-  <a href="#delivery">Delivery</a>
-  <a href="#unidades">Unidades</a>
-  <a href="#eventos">Eventos</a>
-  <a href="#contato">Fale conosco</a>
-</div>
+      ring.replaceChildren(...letters.map((letter, index) => {
+        const glyph = document.createElement('span');
+        glyph.textContent = letter;
+        glyph.style.setProperty('--angle', `${index / letters.length}turn`);
+        if (letter === '•') glyph.className = 'site-preloader-divider';
+        return glyph;
+      }));
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="eyebrow" style="color:#E8B98C">Boteco · Brasília</div>
-    <h1>Caju e limão, botequim de verdade.</h1>
-    <p>Petiscos generosos, chopp gelado e aquele clima de boteco raiz — nas unidades Asa Norte e Sudoeste.</p>
-    <div class="ctas">
-      <a class="btn btn-cashew" href="#cardapio">Ver cardápio</a>
-      <a class="btn btn-outline" href="#reserva">Fazer reserva</a>
+      root.classList.add('is-loading');
+      loader.hidden = false;
+      const started = performance.now();
+      const timeout = window.setTimeout(finishLoading, 2500);
+
+      function finishLoading() {
+        if (!root.classList.contains('is-loading')) return;
+        window.clearTimeout(timeout);
+        root.classList.remove('is-loading');
+        loader.setAttribute('aria-hidden', 'true');
+        if (reducedMotion.matches) {
+          loader.remove();
+          return;
+        }
+        loader.classList.add('is-leaving');
+        window.setTimeout(() => loader.remove(), 280);
+      }
+
+      window.addEventListener('load', () => {
+        const minimum = reducedMotion.matches ? 0 : 650;
+        window.setTimeout(finishLoading, Math.max(0, minimum - (performance.now() - started)));
+      }, { once: true });
+    })();
+  </script>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.png" alt="" width="42" height="42">
+        <span>Boteco Caju Limão</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Principal">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#unidades">Unidades e reservas</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <details class="mobile-nav" id="menu-movel">
+        <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
+        <nav class="mobile-links" aria-label="Principal">
+          <a href="#cardapio">Cardápio</a>
+          <a href="#unidades">Unidades e reservas</a>
+          <a href="#delivery">Delivery</a>
+          <a href="#eventos">Eventos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </details>
     </div>
-  </div>
-</section>
+  </header>
 
-<section id="cardapio">
-  <div class="wrap menu-wrap">
-    <div>
-      <div class="eyebrow">Cardápio</div>
-      <h2>Tudo o que a casa tem de bom.</h2>
-      <p style="color:var(--ink-soft); margin-top:16px; max-width:48ch">Da porção de torresminho ao chopp estupidamente gelado, o cardápio completo — com fotos e preços — está sempre atualizado no nosso cardápio digital.</p>
-      <div class="chips">
-        <span class="chip">Petiscos</span><span class="chip">Pratos</span><span class="chip">Chopps & cervejas</span><span class="chip">Drinks</span><span class="chip">Sobremesas</span>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Boteco em Brasília</p>
+          <h1 id="titulo">Caju e limão, botequim de verdade.</h1>
+          <p class="hero-intro">Petiscos pra dividir, chopp gelado e uma mesa à sua espera na Asa Norte ou no Sudoeste.</p>
+          <div class="actions">
+            <a class="button button-warm" href="#cardapio">Ver cardápio</a>
+            <a class="button button-light-outline" href="#reserva">Fazer reserva</a>
+          </div>
+        </div>
+        <img class="hero-image" src="assets/hero.jpg" alt="Fachada do Boteco Caju Limão iluminada à noite" width="1400" height="1330" fetchpriority="high">
       </div>
-      <a class="btn btn-dark" href="https://www.hubt.com.br/boteco-caju-limao/" target="_blank" rel="noopener">Abrir cardápio digital</a>
-    </div>
-    <div class="menu-card">
-      <div class="diamonds"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <h3>Boteco raiz, do seu jeito.</h3>
-      <p>Mesmo cardápio das duas unidades, sempre com os clássicos da casa e as novidades da temporada.</p>
-      <a class="btn btn-cashew" href="https://www.hubt.com.br/boteco-caju-limao/" target="_blank" rel="noopener">Ver cardápio completo</a>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="alt" id="reserva">
-  <div class="wrap">
-    <div class="head"><div class="eyebrow">Reserva</div><h2>Garanta sua mesa.</h2><p>Escolha a unidade e reserve direto pelo nosso sistema de reservas.</p></div>
-    <div class="grid grid-2">
-      <div class="card">
-        <div class="tag">UNIDADE</div>
-        <h3>Caju Limão Sudoeste</h3>
-        <p>Reserve sua mesa na unidade Sudoeste em poucos cliques.</p>
-        <a class="btn btn-dark" href="https://reservation.getin.app/jkvO2DP2" target="_blank" rel="noopener">Reservar — Sudoeste</a>
-      </div>
-      <div class="card">
-        <div class="tag">UNIDADE</div>
-        <h3>Caju Limão Asa Norte</h3>
-        <p>Reserve sua mesa na unidade Asa Norte em poucos cliques.</p>
-        <a class="btn btn-dark" href="https://reservation.getin.app/V1DmlV6G" target="_blank" rel="noopener">Reservar — Asa Norte</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <section class="section" aria-labelledby="cardapio-titulo">
+      <div class="wrap">
+        <div class="menu-header" id="cardapio" tabindex="-1">
+          <div class="menu-heading">
+            <h2 id="cardapio-titulo">Cardápio do boteco</h2>
+            <p>Petiscos pra dividir, pratos da casa e drinks para acompanhar.</p>
+          </div>
+          <figure class="menu-photo" data-optional-photo>
+            <img src="https://www.visitebrasilia.com.br/images/2025/04/20250418181835_l_arturale_BotecoCajuLimao_10-12-04-24-298.jpg" alt="Mesa do Boteco Caju Limão com pratos para dividir e um drink" loading="lazy" decoding="async">
+            <figcaption>Foto divulgada por Visite Brasília</figcaption>
+          </figure>
+        </div>
 
-<section id="delivery">
-  <div class="wrap">
-    <div class="head"><div class="eyebrow">Delivery</div><h2>Peça no seu app preferido.</h2><p>Escolha o aplicativo e a unidade mais perto de você.</p></div>
-    <div class="grid grid-3">
-      <div class="card">
-        <div class="tag">IFOOD</div>
-        <h3>iFood</h3>
-        <p>Pedidos de todas as unidades pelo iFood.</p>
-        <a class="btn btn-cashew" href="https://www.ifood.com.br/delivery/descobrir/lista/chain:eee64fa0-c875-49ee-ad3b-4944e1d3e7ae4?af_xp=custom&af_click_lookback=7d&shortlink=CajuLimao&is_retargeting=true&source_caller=ui&c=Caju%20Lim%C3%A3o&af_force_deeplink=true&af_dp=ifood%3A%2F%2Flist%2Fchain%3Aeee64fa0-c875-49ee-ad3b-4944e1d3e7a4&pid=lista_parceiro&onelink_id=F4X4" target="_blank" rel="noopener">Pedir no iFood</a>
-      </div>
-      <div class="card">
-        <div class="tag">99FOOD</div>
-        <h3>99Food — Asa Norte</h3>
-        <p>Peça pelo 99Food direto da unidade Asa Norte.</p>
-        <a class="btn btn-dark" href="https://h5.didiglobal.com/silver-bullet-online/8FTSBVvN4wxCUanV-UY0W?ddlCode=JGUzRm&area=BR&lang=pt-BR&appKey=dlp9&redirectType=2&params=area%3DBR" target="_blank" rel="noopener">Pedir — Asa Norte</a>
-      </div>
-      <div class="card">
-        <div class="tag">99FOOD</div>
-        <h3>99Food — Sudoeste</h3>
-        <p>Peça pelo 99Food direto da unidade Sudoeste.</p>
-        <a class="btn btn-dark" href="https://h5.didiglobal.com/silver-bullet-online/8FTSBVvN4wxCUanV-UY0W?ddlCode=vuxHVz&area=BR&lang=pt-BR&appKey=dlp9&redirectType=2&params=area%3DBR" target="_blank" rel="noopener">Pedir — Sudoeste</a>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="menu-controls" id="menu-controls" hidden>
+          <div class="menu-search" role="search" aria-label="Busca no cardápio">
+            <label for="menu-query">Buscar no cardápio</label>
+            <div class="menu-search-field">
+              <input id="menu-query" type="search" placeholder="Ex.: rabada, caju, feijoada" autocomplete="off" aria-controls="menu-results">
+              <button type="button" id="menu-clear" class="menu-clear" hidden>Limpar</button>
+            </div>
+          </div>
+          <div class="menu-categories" id="menu-categories" role="group" aria-label="Categorias do cardápio"></div>
+        </div>
 
-<section class="alt" id="unidades">
-  <div class="wrap map-wrap">
-    <div class="map-box">
-      <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
-        <path d="M60 40 L340 30 L370 160 L330 290 L90 300 L40 180 Z" fill="none" stroke="#3C6F26" stroke-width="2" opacity="0.6"/>
-        <path d="M40 150 L370 140 M120 30 L150 300 M250 35 L280 295" stroke="#2E5819" stroke-width="1" opacity="0.5"/>
-        <circle cx="205" cy="105" r="9" fill="#C8763A"/>
-        <text x="220" y="100" fill="#F4F6E3" font-family="Work Sans" font-size="13" font-weight="600">Asa Norte</text>
-        <circle cx="150" cy="215" r="9" fill="#C8763A"/>
-        <text x="165" y="210" fill="#F4F6E3" font-family="Work Sans" font-size="13" font-weight="600">Sudoeste</text>
-      </svg>
-    </div>
-    <div>
-      <div class="eyebrow">Unidades</div>
-      <h2>Duas casas, um só Caju Limão.</h2>
-      <p style="color:var(--ink-soft); margin:16px 0 30px">Mapa ilustrativo do Distrito Federal — encontre a unidade mais perto de você.</p>
-      <ul class="unit-list">
-        <li><span class="dot"></span><div><b>Caju Limão Asa Norte</b><span>Brasília, DF</span></div></li>
-        <li><span class="dot"></span><div><b>Caju Limão Sudoeste</b><span>Brasília, DF</span></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
+        <p class="menu-status" id="menu-status" role="status" aria-atomic="true"></p>
+        <div class="menu-results" id="menu-results"></div>
+        <p class="menu-source">Itens, preços e fotos dos produtos no <a href="https://www.hubt.com.br/boteco-caju-limao/">cardápio publicado na Hubt</a>.</p>
+        <dialog class="menu-dialog" id="menu-item-dialog" aria-labelledby="menu-dialog-title">
+          <form method="dialog" class="menu-dialog-actions">
+            <button class="menu-dialog-close" type="submit" aria-label="Fechar detalhes do item" autofocus>×</button>
+          </form>
+          <div id="menu-dialog-media"></div>
+          <div class="menu-dialog-content">
+            <h2 id="menu-dialog-title"></h2>
+            <p class="menu-item-description" id="menu-dialog-description"></p>
+            <div id="menu-dialog-prices"></div>
+          </div>
+        </dialog>
+      </div>
+    </section>
 
-<section id="eventos">
-  <div class="wrap">
-    <div class="evt">
+    <section class="section section-tinted" id="reserva" tabindex="-1" aria-labelledby="unidades">
+      <div class="wrap">
+        <h2 id="unidades" tabindex="-1">Unidades e reservas</h2>
+        <p class="section-intro">Escolha onde quer sentar. As duas casas abrem todos os dias às 11h30.</p>
+        <div class="unit-grid">
+          <article class="unit-card" id="asa-norte" aria-labelledby="asa-norte-nome">
+            <h3 id="asa-norte-nome">Asa Norte</h3>
+            <p class="unit-address">CLN 202, Bloco A, Loja 3<br>Brasília — DF, 70832-515</p>
+            <p class="hours-label" id="asa-norte-horario">Horário de funcionamento</p>
+            <dl class="hours" aria-labelledby="asa-norte-horario">
+              <div><dt>Segunda a quarta</dt><dd>11h30–00h</dd></div>
+              <div><dt>Quinta a sábado</dt><dd>11h30–01h</dd></div>
+              <div><dt>Domingo</dt><dd>11h30–22h30</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="button button-dark" href="https://reservation.getin.app/V1DmlV6G" aria-label="Reservar mesa na Asa Norte">Reservar mesa</a>
+              <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia" aria-label="Como chegar à unidade Asa Norte">Como chegar</a>
+            </div>
+          </article>
+          <article class="unit-card" id="sudoeste" aria-labelledby="sudoeste-nome">
+            <h3 id="sudoeste-nome">Sudoeste</h3>
+            <p class="unit-address">SIG Quadra 8, Lote 22<br>Brasília — DF, 70610-480</p>
+            <p class="hours-label" id="sudoeste-horario">Horário de funcionamento</p>
+            <dl class="hours" aria-labelledby="sudoeste-horario">
+              <div><dt>Segunda a quarta</dt><dd>11h30–00h</dd></div>
+              <div><dt>Quinta a sábado</dt><dd>11h30–01h</dd></div>
+              <div><dt>Domingo</dt><dd>11h30–22h30</dd></div>
+            </dl>
+            <div class="actions">
+              <a class="button button-dark" href="https://reservation.getin.app/jkvO2DP2" aria-label="Reservar mesa no Sudoeste">Reservar mesa</a>
+              <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia" aria-label="Como chegar à unidade Sudoeste">Como chegar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="delivery">
+      <div class="wrap">
+        <h2 id="delivery" tabindex="-1">Delivery</h2>
+        <p class="section-intro">Consulte a disponibilidade de entrega para o seu endereço no aplicativo.</p>
+        <div class="delivery-grid">
+          <article class="delivery-card">
+            <h3>iFood</h3>
+            <a class="button button-dark" href="https://www.ifood.com.br/delivery/descobrir/lista/chain:eee64fa0-c875-49ee-ad3b-4944e1d3e7ae4?af_xp=custom&amp;af_click_lookback=7d&amp;shortlink=CajuLimao&amp;is_retargeting=true&amp;source_caller=ui&amp;c=Caju%20Lim%C3%A3o&amp;af_force_deeplink=true&amp;af_dp=ifood%3A%2F%2Flist%2Fchain%3Aeee64fa0-c875-49ee-ad3b-4944e1d3e7ae4&amp;pid=lista_parceiro&amp;onelink_id=F4X4">Pedir no iFood</a>
+          </article>
+          <article class="delivery-card">
+            <h3>99Food</h3>
+            <div class="actions">
+              <a class="button button-outline" href="https://h5.didiglobal.com/silver-bullet-online/8FTSBVvN4wxCUanV-UY0W?ddlCode=JGUzRm&amp;area=BR&amp;lang=pt-BR&amp;appKey=dlp9&amp;redirectType=2&amp;params=area%3DBR" aria-label="Asa Norte — pedir no 99Food">Asa Norte</a>
+              <a class="button button-outline" href="https://h5.didiglobal.com/silver-bullet-online/8FTSBVvN4wxCUanV-UY0W?ddlCode=vuxHVz&amp;area=BR&amp;lang=pt-BR&amp;appKey=dlp9&amp;redirectType=2&amp;params=area%3DBR" aria-label="Sudoeste — pedir no 99Food">Sudoeste</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section event-section" aria-labelledby="eventos">
+      <div class="wrap event-layout">
+        <div class="event-copy">
+          <h2 id="eventos" tabindex="-1">Eventos no Caju Limão</h2>
+          <p>Aniversário, confraternização ou happy hour com a turma. Conte pra nossa equipe a data, a unidade de preferência e o número de pessoas.</p>
+          <a class="button button-warm" href="https://wa.me/5561991235072?text=Ol%C3%A1%21%20Quero%20planejar%20um%20evento%20no%20Boteco%20Caju%20Lim%C3%A3o.%20Podem%20me%20passar%20as%20op%C3%A7%C3%B5es%20para%20grupos%3F">Planejar evento no WhatsApp</a>
+        </div>
+        <figure class="editorial-photo" data-optional-photo>
+          <img src="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg" alt="Unidade do Boteco Caju Limão no Sudoeste" loading="lazy" decoding="async">
+          <figcaption>Unidade Sudoeste · Foto divulgada pelo Grupo Mult Foods</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-labelledby="contato">
+    <div class="wrap footer-inner">
       <div>
-        <div class="eyebrow" style="color:#E8B98C">Eventos</div>
-        <h2>Faça seu evento no Caju Limão.</h2>
-        <p>Aniversário, confraternização de empresa ou happy hour entre amigos — monte seu evento com a gente.</p>
+        <h2 id="contato" tabindex="-1">Fale com a casa</h2>
+        <p>Boteco Caju Limão · Brasília, DF</p>
+        <div class="contact-links">
+          <a href="https://wa.me/5561991235072">WhatsApp · (61) 99123-5072</a>
+          <a href="https://instagram.com/botecocajulimao">Instagram · @botecocajulimao</a>
+        </div>
       </div>
-      <a class="btn btn-cashew" href="https://h5.didiglobal.com/silver-bullet-online/8FTSBVvN4wxCUanV-UY0W?ddlCode=vuxHVz&area=BR&lang=pt-BR&appKey=dlp9&redirectType=2&params=area%3DBR" target="_blank" rel="noopener">Montar meu evento</a>
+      <a class="back-top" href="#top">Voltar ao topo</a>
     </div>
-  </div>
-</section>
-
-<section class="alt" id="contato">
-  <div class="wrap contact-grid">
-    <div>
-      <div class="eyebrow">Fale conosco</div>
-      <h2>Alguma dúvida? Chama no zap.</h2>
-      <p style="color:var(--ink-soft); margin:16px 0 30px; max-width:46ch">Atendimento rápido pelo WhatsApp para dúvidas, grupos grandes ou qualquer outro assunto.</p>
-      <a class="btn btn-dark" href="https://wa.me/5561991235072?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Gostaria%20de%20falar%20com%20o%20atendimento%20do%20*Boteco%20Caju%20Lim%C3%A3o*." target="_blank" rel="noopener">Abrir WhatsApp</a>
-    </div>
-    <div class="card" style="text-align:center">
-      <img src="assets/logo.png" alt="Boteco Caju Limão" style="width:88px;margin:0 auto 18px;border-radius:14px">
-      <h3>@botecocajulimao</h3>
-      <p>Siga no Instagram para novidades, eventos e promoções.</p>
-      <a class="btn btn-cashew" href="https://instagram.com/botecocajulimao" target="_blank" rel="noopener">Ver Instagram</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <a class="brand" href="#top"><img src="assets/logo.png" alt="" style="width:34px;height:34px;border-radius:7px"> Boteco Caju Limão</a>
-      <div class="foot-nav">
-        <div><strong>Casa</strong><a href="#cardapio">Cardápio</a><a href="#reserva">Reserva</a><a href="#delivery">Delivery</a></div>
-        <div><strong>Mais</strong><a href="#unidades">Unidades</a><a href="#eventos">Eventos</a><a href="#contato">Fale conosco</a></div>
-      </div>
-    </div>
-    <div class="foot-bottom"><span>© 2026 Boteco Caju Limão.</span><span>Asa Norte · Sudoeste — Brasília, DF</span></div>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  </footer>
 </body>
 </html>
