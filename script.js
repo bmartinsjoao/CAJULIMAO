@@ -3,11 +3,10 @@ const menuToggle = mobileMenu.querySelector('summary');
 const mobileLayout = window.matchMedia('(max-width: 55rem)');
 
 mobileMenu.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href^="#"]');
+  const link = event.target.closest('a[href]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
   mobileMenu.open = false;
-  document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
 });
 
 document.addEventListener('keydown', (event) => {

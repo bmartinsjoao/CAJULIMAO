@@ -25,10 +25,29 @@ html {
 }
 
 body {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
   margin: 0;
   background: var(--cream);
   color: var(--ink);
   font: 1rem/1.6 var(--body);
+}
+
+main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+main > section {
+  flex: 1;
+}
+
+.home-page > .hero {
+  display: grid;
+  align-items: center;
 }
 
 h1, h2, h3, p, figure, dl, dd {
@@ -49,6 +68,12 @@ h1 {
 }
 
 h2 {
+  font-size: clamp(2.05rem, 5vw, 3.65rem);
+  letter-spacing: -.035em;
+}
+
+.topic-page h1 {
+  max-width: none;
   font-size: clamp(2.05rem, 5vw, 3.65rem);
   letter-spacing: -.035em;
 }
@@ -86,8 +111,54 @@ img {
   z-index: 10;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at center, var(--green), var(--forest) 70%);
+  background: var(--forest);
   color: var(--paper);
+}
+
+.site-preloader:has(.site-preloader-brand) {
+  background: radial-gradient(circle at center, var(--green), var(--forest) 70%);
+}
+
+.site-preloader-intro {
+  --intro-cream: #f4f6e3;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  color: var(--intro-cream);
+}
+
+.site-preloader-intro-mark {
+  display: grid;
+  width: 92px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.site-preloader-intro-mark span {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--intro-cream);
+  transform: rotate(45deg) scale(.7);
+}
+
+.site-preloader-intro-title {
+  font: 900 clamp(1.6rem, 5vw, 2.4rem)/1.15 var(--display);
+  letter-spacing: .03em;
+}
+
+.site-preloader-progress {
+  width: 180px;
+  height: 2px;
+  overflow: hidden;
+  background: #f4f6e32e;
+}
+
+.site-preloader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c8763a;
+  transform-origin: left;
 }
 
 .site-preloader-brand {
@@ -226,7 +297,9 @@ img {
 }
 
 .desktop-nav a:hover,
-.mobile-links a:hover {
+.mobile-links a:hover,
+.desktop-nav a[aria-current="page"],
+.mobile-links a[aria-current="page"] {
   color: var(--warm-hover);
   text-decoration: underline;
 }
@@ -883,34 +956,24 @@ img {
 }
 
 .site-footer {
-  padding-block: 2.75rem;
+  padding-block: .9rem;
 }
 
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem 2.5rem;
 }
 
-.site-footer h2 {
-  font-size: 1.65rem;
-}
-
-.site-footer p {
-  margin-top: .45rem;
-}
-
-.contact-links {
+.footer-links {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.5rem;
-  margin-top: .35rem;
 }
 
-.contact-links a,
-.back-top {
+.footer-links a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -918,8 +981,7 @@ img {
   font-weight: 600;
 }
 
-.contact-links a:hover,
-.back-top:hover {
+.footer-links a:hover {
   color: var(--warm-hover);
 }
 
@@ -1003,6 +1065,34 @@ img {
     transition: opacity .25s ease-out;
   }
 
+  .site-preloader-intro-mark {
+    animation: reveal-preloader-intro .9s ease .15s both;
+  }
+
+  .site-preloader-intro-mark span {
+    animation: pulse-preloader-diamond 1.6s ease-in-out infinite;
+  }
+
+  .site-preloader-intro-mark span:nth-child(2) { animation-delay: .1s; }
+  .site-preloader-intro-mark span:nth-child(3) { animation-delay: .2s; }
+  .site-preloader-intro-mark span:nth-child(4) { animation-delay: .3s; }
+
+  .site-preloader-intro-title {
+    animation: reveal-preloader-intro .9s ease .4s both;
+  }
+
+  .site-preloader-progress {
+    animation: reveal-preloader-intro .6s ease .7s both;
+  }
+
+  .site-preloader-progress span {
+    animation: fill-preloader-progress 1.6s cubic-bezier(.6, 0, .2, 1) .75s both;
+  }
+
+  .site-preloader-brand {
+    animation: reveal-preloader-brand .25s ease-out both;
+  }
+
   .site-preloader-text {
     animation: rotate-preloader 3.6s linear infinite;
   }
@@ -1018,6 +1108,26 @@ img {
   :is(.menu-featured-card, .menu-item-photo):hover .menu-food-photo {
     transform: scale(1.05);
   }
+}
+
+@keyframes reveal-preloader-intro {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pulse-preloader-diamond {
+  0%, 100% { opacity: .3; transform: rotate(45deg) scale(.55); }
+  50% { opacity: 1; transform: rotate(45deg); }
+}
+
+@keyframes fill-preloader-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes reveal-preloader-brand {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes rotate-preloader {

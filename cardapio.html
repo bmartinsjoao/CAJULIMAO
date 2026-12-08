@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio | Boteco Caju Limão</title>
+  <meta name="description" content="Veja os petiscos, pratos, bebidas, sobremesas e produtos da lojinha do Boteco Caju Limão.">
+  <meta name="theme-color" content="#16290f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Boteco Caju Limão">
+  <meta property="og:title" content="Cardápio | Boteco Caju Limão">
+  <meta property="og:description" content="Veja os petiscos, pratos, bebidas, sobremesas e produtos da lojinha do Boteco Caju Limão.">
+  <meta property="og:image" content="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg">
+  <meta property="og:image:alt" content="Boteco Caju Limão no Sudoeste">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,750;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu-data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <script src="navigation.js"></script>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" data-topic>
+        <img src="assets/logo.png" alt="" width="42" height="42">
+        <span>Boteco Caju Limão</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Principal">
+        <a href="#top" aria-current="page">Cardápio</a>
+        <a href="unidades.html" data-topic>Unidades e reservas</a>
+        <a href="delivery.html" data-topic>Delivery</a>
+        <a href="eventos.html" data-topic>Eventos</a>
+        <a href="contato.html" data-topic>Contato</a>
+      </nav>
+      <details class="mobile-nav" id="menu-movel">
+        <summary><span class="menu-icon" aria-hidden="true"></span>Menu</summary>
+        <nav class="mobile-links" aria-label="Principal">
+          <a href="#top" aria-current="page">Cardápio</a>
+          <a href="unidades.html" data-topic>Unidades e reservas</a>
+          <a href="delivery.html" data-topic>Delivery</a>
+          <a href="eventos.html" data-topic>Eventos</a>
+          <a href="contato.html" data-topic>Contato</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main class="topic-page" id="conteudo" tabindex="-1">
+    <section class="section" aria-labelledby="cardapio-titulo">
+      <div class="wrap">
+        <div class="menu-header" id="cardapio" tabindex="-1">
+          <div class="menu-heading">
+            <h1 id="cardapio-titulo">Cardápio do boteco</h1>
+            <p>Petiscos pra dividir, pratos da casa e drinks para acompanhar.</p>
+          </div>
+          <figure class="menu-photo" data-optional-photo>
+            <img src="https://www.visitebrasilia.com.br/images/2025/04/20250418181835_l_arturale_BotecoCajuLimao_10-12-04-24-298.jpg" alt="Mesa do Boteco Caju Limão com pratos para dividir e um drink" loading="lazy" decoding="async">
+            <figcaption>Foto divulgada por Visite Brasília</figcaption>
+          </figure>
+        </div>
+
+        <div class="menu-controls" id="menu-controls" hidden>
+          <div class="menu-search" role="search" aria-label="Busca no cardápio">
+            <label for="menu-query">Buscar no cardápio</label>
+            <div class="menu-search-field">
+              <input id="menu-query" type="search" placeholder="Ex.: rabada, caju, feijoada" autocomplete="off" aria-controls="menu-results">
+              <button type="button" id="menu-clear" class="menu-clear" hidden>Limpar</button>
+            </div>
+          </div>
+          <div class="menu-categories" id="menu-categories" role="group" aria-label="Categorias do cardápio"></div>
+        </div>
+
+        <p class="menu-status" id="menu-status" role="status" aria-atomic="true"></p>
+        <div class="menu-results" id="menu-results"></div>
+        <p class="menu-source">Itens, preços e fotos dos produtos no <a href="https://www.hubt.com.br/boteco-caju-limao/">cardápio publicado na Hubt</a>.</p>
+        <dialog class="menu-dialog" id="menu-item-dialog" aria-labelledby="menu-dialog-title">
+          <form method="dialog" class="menu-dialog-actions">
+            <button class="menu-dialog-close" type="submit" aria-label="Fechar detalhes do item" autofocus>×</button>
+          </form>
+          <div id="menu-dialog-media"></div>
+          <div class="menu-dialog-content">
+            <h2 id="menu-dialog-title"></h2>
+            <p class="menu-item-description" id="menu-dialog-description"></p>
+            <div id="menu-dialog-prices"></div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Boteco Caju Limão · Brasília, DF</p>
+      <div class="footer-links">
+        <a href="contato.html" data-topic>Contato</a>
+        <a href="#top">Voltar ao topo</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
