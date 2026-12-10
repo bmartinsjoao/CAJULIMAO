@@ -714,6 +714,7 @@ img {
 
 .menu-heading {
   --focus: var(--warm-hover);
+  --split-word-duration: .6s;
   align-self: center;
   padding: clamp(1.4rem, 3.8vw, 2.75rem);
 }
@@ -1341,7 +1342,7 @@ img {
 
   .split-word > span {
     display: block;
-    animation: reveal-split-word .56s cubic-bezier(.22, 1, .36, 1) both;
+    animation: reveal-split-word var(--split-word-duration, .56s) cubic-bezier(.22, 1, .36, 1) both;
     animation-delay: calc(120ms + var(--word-index) * 65ms);
   }
 
@@ -1392,10 +1393,6 @@ img {
     transition: opacity .25s ease-out;
   }
 
-  .site-preloader-intro-mark {
-    animation: reveal-preloader-intro .9s ease .15s both;
-  }
-
   .site-preloader-intro-mark span {
     animation: pulse-preloader-diamond 1.6s ease-in-out infinite;
   }
@@ -1404,16 +1401,8 @@ img {
   .site-preloader-intro-mark span:nth-child(3) { animation-delay: .2s; }
   .site-preloader-intro-mark span:nth-child(4) { animation-delay: .3s; }
 
-  .site-preloader-intro-title {
-    animation: reveal-preloader-intro .9s ease .4s both;
-  }
-
-  .site-preloader-progress {
-    animation: reveal-preloader-intro .6s ease .7s both;
-  }
-
   .site-preloader-progress span {
-    animation: fill-preloader-progress 1.6s cubic-bezier(.6, 0, .2, 1) .75s both;
+    animation: fill-preloader-progress 2.35s cubic-bezier(.6, 0, .2, 1) both;
   }
 
   .site-preloader-brand {
@@ -1480,11 +1469,6 @@ img {
 @keyframes reveal-card-nav-card {
   from { opacity: 0; transform: translateY(6px); filter: blur(4px); }
   to { opacity: 1; transform: none; filter: blur(0); }
-}
-
-@keyframes reveal-preloader-intro {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes pulse-preloader-diamond {

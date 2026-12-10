@@ -51,13 +51,11 @@
     }
   }
 
-  async function showReloadIntro() {
-    const overlay = showLoader(introMarkup, 'Carregando o Boteco Caju Limão');
+  async function showPageIntro(overlay = showLoader(introMarkup, 'Carregando o Boteco Caju Limão')) {
+    loader = overlay;
     const progress = overlay.querySelector('.site-preloader-progress span');
-    const introFinished = reducedMotion.matches ? wait(350) : Promise.race([
-      new Promise((resolve) => progress.addEventListener('animationend', resolve, { once: true })),
-      wait(2500),
-    ]);
+    const fillAnimation = progress.getAnimations().find(({ animationName }) => animationName === 'fill-preloader-progress');
+    const introFinished = fillAnimation ? fillAnimation.finished.catch(() => {}) : wait(350);
     const pageLoaded = new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
     let timeout;
 
@@ -67,7 +65,7 @@
     ]);
 
     window.clearTimeout(timeout);
-    if (loader === overlay) hideLoader();
+    if (loader === overlay) hideLoader(false);
   }
 
   function showTopicTransition() {
@@ -95,14 +93,17 @@
     '#contato': 'contato.html',
   };
 
-  if (document.body.dataset.page === 'inicio' && Object.hasOwn(previousSections, window.location.hash)) {
+  const isHome = document.body.dataset.page === 'inicio';
+  if (isHome && Object.hasOwn(previousSections, window.location.hash)) {
     const destination = new URL(previousSections[window.location.hash], window.location.href);
     destination.search = window.location.search;
     window.location.replace(destination.href);
     return;
   }
 
-  if (performance.getEntriesByType('navigation')[0]?.type === 'reload') showReloadIntro();
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  const homeIntro = document.querySelector('#home-intro:not([hidden])');
+  if (homeIntro || navigationType === 'reload') showPageIntro(homeIntro ?? undefined);
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

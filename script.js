@@ -1,3 +1,47 @@
+function revealHeading(heading) {
+  const text = heading.textContent.trim();
+  heading.setAttribute('aria-label', text);
+
+  const words = text.split(/\s+/).flatMap((word, index) => {
+    const frame = document.createElement('span');
+    frame.className = 'split-word';
+    frame.setAttribute('aria-hidden', 'true');
+
+    const label = document.createElement('span');
+    label.textContent = word;
+    label.style.setProperty('--word-index', index);
+    frame.append(label);
+
+    return index ? [' ', frame] : [frame];
+  });
+
+  heading.replaceChildren(...words);
+}
+
+const splitHeadings = document.querySelectorAll('[data-split-text]');
+if (splitHeadings.length && 'IntersectionObserver' in window) {
+  const headingMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  const headingsObserver = new IntersectionObserver((entries, observer) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      if (headingMotion.matches) revealHeading(target);
+      observer.unobserve(target);
+    }
+  }, { threshold: .4 });
+
+  for (const heading of splitHeadings) {
+    headingsObserver.observe(heading);
+  }
+
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (!persisted) return;
+
+    for (const heading of splitHeadings) {
+      if (heading.dataset.splitText === 'replay') headingsObserver.observe(heading);
+    }
+  });
+}
+
 const cardNav = document.querySelector('.card-nav');
 const siteHeader = cardNav.closest('.site-header');
 const navMenu = cardNav.querySelector('details');

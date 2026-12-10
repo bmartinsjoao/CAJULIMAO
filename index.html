@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html:not(:has(.home-page)),
+    body:not(:has(.home-page)) {
+      background-color: #16290f;
+    }
+  </style>
   <title>Boteco Caju Limão em Brasília | Cardápio e reservas</title>
   <meta name="description" content="Conheça o Boteco Caju Limão em Brasília. Veja o cardápio, reserve na Asa Norte ou no Sudoeste, consulte horários e organize seu evento.">
   <meta name="theme-color" content="#16290f">
@@ -79,7 +85,27 @@
   </script>
 </head>
 <body id="top" data-page="inicio">
-  <script src="navigation.js"></script>
+  <div class="site-preloader" id="home-intro" hidden>
+    <div class="site-preloader-intro" aria-hidden="true">
+      <div class="site-preloader-intro-mark"><span></span><span></span><span></span><span></span></div>
+      <p class="site-preloader-intro-title">Caju Limão</p>
+      <div class="site-preloader-progress"><span></span></div>
+    </div>
+    <p class="site-preloader-status" role="status">Carregando o Boteco Caju Limão</p>
+  </div>
+  <script>
+    (() => {
+      const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+      const fromOutsideSite = !document.referrer || new URL(document.referrer).origin !== location.origin;
+      const isEntry = navigationType !== 'back_forward' && fromOutsideSite;
+
+      if (navigationType === 'reload' || isEntry) {
+        document.documentElement.classList.add('is-loading');
+        document.getElementById('home-intro').hidden = false;
+      }
+    })();
+  </script>
+  <script src="navigation.js" onerror="document.getElementById('home-intro').remove(); document.documentElement.classList.remove('is-loading')"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
