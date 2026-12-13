@@ -4,21 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    html:not(:has(.home-page)),
-    body:not(:has(.home-page)) {
+    html.is-loading,
+    html.is-loading body {
       background-color: #16290f;
     }
+    html.is-loading body > :not(.site-preloader) {
+      visibility: hidden;
+    }
   </style>
+  <script>
+    (() => {
+      const navType = performance.getEntriesByType('navigation')[0]?.type;
+      let entered = false;
+      let transitioning = false;
+      try {
+        entered = sessionStorage.getItem('caju_site_entered') === '1';
+        const ts = sessionStorage.getItem('caju_page_transition');
+        transitioning = navType === 'navigate' && ts !== null && Number.isFinite(Number(ts)) && (Date.now() - Number(ts)) < 10000;
+      } catch {}
+      let fromOutside = !document.referrer;
+      if (!fromOutside && location.protocol !== 'file:') {
+        try { fromOutside = new URL(document.referrer).origin !== location.origin; } catch { fromOutside = true; }
+      } else if (location.protocol === 'file:') {
+        fromOutside = true;
+      }
+      const firstContact = navType !== 'back_forward' && !entered && fromOutside;
+      if (navType === 'reload' || firstContact) {
+        document.documentElement.dataset.intro = '1';
+      }
+      if (navType === 'reload' || firstContact || transitioning) {
+        document.documentElement.classList.add('is-loading');
+      }
+    })();
+  </script>
   <title>Boteco Caju Limão em Brasília | Cardápio e reservas</title>
   <meta name="description" content="Conheça o Boteco Caju Limão em Brasília. Veja o cardápio, reserve na Asa Norte ou no Sudoeste, consulte horários e organize seu evento.">
+  <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/">
   <meta name="theme-color" content="#16290f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Boteco Caju Limão">
+  <meta property="og:url" content="https://bmartinsjoao.github.io/CAJULIMAO/">
   <meta property="og:title" content="Boteco Caju Limão em Brasília">
   <meta property="og:description" content="Cardápio, reservas, eventos e delivery na Asa Norte e no Sudoeste.">
-  <meta property="og:image" content="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg">
-  <meta property="og:image:alt" content="Boteco Caju Limão no Sudoeste">
+  <meta property="og:image" content="https://bmartinsjoao.github.io/CAJULIMAO/assets/hero.jpg">
+  <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,11 +63,12 @@
     "@graph": [
       {
         "@type": "Restaurant",
-        "@id": "unidades.html#asa-norte",
+        "@id": "https://bmartinsjoao.github.io/CAJULIMAO/unidades.html#asa-norte",
         "name": "Boteco Caju Limão Asa Norte",
+        "url": "https://bmartinsjoao.github.io/CAJULIMAO/unidades.html#asa-norte",
         "servesCuisine": "Brasileira",
         "telephone": "+55 61 99123-5072",
-        "hasMenu": {"@id": "cardapio.html#cardapio"},
+        "hasMenu": {"@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio"},
         "hasMap": "https://www.google.com/maps/search/?api=1&query=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia",
         "address": {
           "@type": "PostalAddress",
@@ -55,11 +86,12 @@
       },
       {
         "@type": "Restaurant",
-        "@id": "unidades.html#sudoeste",
+        "@id": "https://bmartinsjoao.github.io/CAJULIMAO/unidades.html#sudoeste",
         "name": "Boteco Caju Limão Sudoeste",
+        "url": "https://bmartinsjoao.github.io/CAJULIMAO/unidades.html#sudoeste",
         "servesCuisine": "Brasileira",
         "telephone": "+55 61 99123-5072",
-        "hasMenu": {"@id": "cardapio.html#cardapio"},
+        "hasMenu": {"@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio"},
         "hasMap": "https://www.google.com/maps/search/?api=1&query=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia",
         "address": {
           "@type": "PostalAddress",
@@ -77,7 +109,8 @@
       },
       {
         "@type": "Menu",
-        "@id": "cardapio.html#cardapio",
+        "@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio",
+        "url": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio",
         "name": "Cardápio do Boteco Caju Limão"
       }
     ]
@@ -86,26 +119,30 @@
 </head>
 <body id="top" data-page="inicio">
   <div class="site-preloader" id="home-intro" hidden>
+    <div class="site-preloader-deco deco-tr" aria-hidden="true">
+      <span class="diamond"></span><span class="diamond"></span><span class="diamond"></span><span class="diamond"></span>
+    </div>
+    <div class="site-preloader-deco deco-bl" aria-hidden="true">
+      <span class="diamond"></span><span class="diamond"></span><span class="diamond"></span><span class="diamond"></span>
+    </div>
     <div class="site-preloader-intro" aria-hidden="true">
-      <div class="site-preloader-intro-mark"><span></span><span></span><span></span><span></span></div>
-      <p class="site-preloader-intro-title">Caju Limão</p>
+      <div class="site-preloader-intro-mark">
+        <span class="diamond"></span><span class="diamond"></span><span class="diamond"></span><span class="diamond"></span>
+      </div>
+      <p class="site-preloader-intro-title">
+        <span class="title-word"><span class="title-char-mask"><span class="title-char" style="--d:140">C</span></span><span class="title-char-mask"><span class="title-char" style="--d:174">a</span></span><span class="title-char-mask"><span class="title-char" style="--d:208">j</span></span><span class="title-char-mask"><span class="title-char" style="--d:242">u</span></span></span>
+        <span class="title-word"><span class="title-char-mask"><span class="title-char" style="--d:276">L</span></span><span class="title-char-mask"><span class="title-char" style="--d:310">i</span></span><span class="title-char-mask"><span class="title-char" style="--d:344">m</span></span><span class="title-char-mask"><span class="title-char" style="--d:378">ã</span></span><span class="title-char-mask"><span class="title-char" style="--d:412">o</span></span></span>
+      </p>
       <div class="site-preloader-progress"><span></span></div>
     </div>
     <p class="site-preloader-status" role="status">Carregando o Boteco Caju Limão</p>
   </div>
   <script>
-    (() => {
-      const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-      const fromOutsideSite = !document.referrer || new URL(document.referrer).origin !== location.origin;
-      const isEntry = navigationType !== 'back_forward' && fromOutsideSite;
-
-      if (navigationType === 'reload' || isEntry) {
-        document.documentElement.classList.add('is-loading');
-        document.getElementById('home-intro').hidden = false;
-      }
-    })();
+    if (document.documentElement.dataset.intro === '1') {
+      document.getElementById('home-intro').hidden = false;
+    }
   </script>
-  <script src="navigation.js" onerror="document.getElementById('home-intro').remove(); document.documentElement.classList.remove('is-loading')"></script>
+  <script src="navigation.js" onerror="document.getElementById('home-intro')?.remove(); document.documentElement.classList.remove('is-loading')"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -148,10 +185,10 @@
 
   <main class="home-page" id="conteudo" tabindex="-1">
     <section class="hero" aria-labelledby="titulo">
-      <div class="wrap hero-inner">
+      <div class="hero-frame">
+        <img class="hero-image" src="assets/home/fachada-entrada.jpg" srcset="assets/home/fachada-entrada-900.webp 900w, assets/home/fachada-entrada.jpg 1333w" sizes="100vw" alt="Fachada do Boteco Caju Limão com o letreiro iluminado entre palmeiras" width="1333" height="2000" fetchpriority="high">
+        <h1 class="hero-wordmark" id="titulo"><span>CAJU</span> <span>LIMÃO</span></h1>
         <div class="hero-copy">
-          <p class="eyebrow">Boteco em Brasília</p>
-          <h1 id="titulo" data-split-text>Caju e limão, botequim de verdade.</h1>
           <p class="hero-intro">Petiscos pra dividir, chopp gelado e uma mesa à sua espera na Asa Norte ou no Sudoeste.</p>
           <div class="actions">
             <a class="button button-warm" href="cardapio.html" data-topic>Ver cardápio</a>
@@ -159,18 +196,17 @@
           </div>
           <a class="hero-gallery-link" href="#galeria-caju">Conheça o boteco <span aria-hidden="true">↓</span></a>
         </div>
-        <img class="hero-image" src="assets/hero.jpg" alt="Fachada do Boteco Caju Limão iluminada à noite" width="1400" height="1330" fetchpriority="high">
       </div>
     </section>
 
     <section class="home-gallery" aria-labelledby="galeria-caju">
       <div class="wrap">
-        <h2 class="home-gallery-title" id="galeria-caju" tabindex="-1" data-split-text>Por dentro do Caju Limão</h2>
+        <h2 class="home-gallery-title" id="galeria-caju" tabindex="-1">Por dentro do Caju Limão</h2>
         <div class="gallery-stack">
           <figure class="gallery-card gallery-card-food">
             <div class="gallery-photos">
-              <img src="assets/home/pururuca.webp" alt="Barriga à pururuca com gomos de limão num prato do Caju" width="1560" height="820" loading="lazy" decoding="async">
-              <img src="assets/home/pipoca-de-coracao.webp" alt="Pipoca de coração com cebolinha numa panelinha de ferro" width="1280" height="853" loading="lazy" decoding="async">
+              <img src="assets/home/pururuca.webp" srcset="assets/home/pururuca-720.webp 720w, assets/home/pururuca.webp 1560w" sizes="auto, (max-width: 36rem) 100vw, 59vw" alt="Barriga à pururuca com gomos de limão num prato do Caju" width="1560" height="820" loading="lazy" decoding="async">
+              <img src="assets/home/pipoca-de-coracao.webp" srcset="assets/home/pipoca-de-coracao-720.webp 720w, assets/home/pipoca-de-coracao.webp 1280w" sizes="auto, (max-width: 36rem) 100vw, 42vw" alt="Pipoca de coração com cebolinha numa panelinha de ferro" width="1280" height="853" loading="lazy" decoding="async">
             </div>
             <figcaption class="gallery-caption">
               <h3>Petiscos pra dividir</h3>
@@ -180,8 +216,8 @@
 
           <figure class="gallery-card gallery-card-drinks">
             <div class="gallery-photos">
-              <img src="assets/home/drinks.webp" alt="Quatro drinks coloridos nas jarrinhas do Caju Limão" width="1560" height="820" loading="lazy" decoding="async">
-              <img src="assets/home/drink-da-casa.webp" alt="Drink dourado com gelo, folhas frescas e limão" width="896" height="1300" loading="lazy" decoding="async">
+              <img src="assets/home/drinks.webp" srcset="assets/home/drinks-720.webp 720w, assets/home/drinks.webp 1560w" sizes="auto, (max-width: 36rem) 100vw, 65vw" alt="Quatro drinks coloridos nas jarrinhas do Caju Limão" width="1560" height="820" loading="lazy" decoding="async">
+              <img src="assets/home/drink-da-casa.webp" srcset="assets/home/drink-da-casa-720.webp 720w, assets/home/drink-da-casa.webp 896w" sizes="auto, (max-width: 36rem) 45vw, 35vw" alt="Drink dourado com gelo, folhas frescas e limão" width="896" height="1300" loading="lazy" decoding="async">
             </div>
             <figcaption class="gallery-caption">
               <h3>Drinks da casa</h3>
@@ -191,7 +227,7 @@
 
           <figure class="gallery-card gallery-card-facade">
             <div class="gallery-photos">
-              <img src="assets/home/fachada.webp" alt="Fachada do Boteco Caju Limão de dia, com mesas ao ar livre" width="1680" height="1119" loading="lazy" decoding="async">
+              <img src="assets/home/fachada.webp" srcset="assets/home/fachada-720.webp 720w, assets/home/fachada.webp 1680w" sizes="auto, 100vw" alt="Fachada do Boteco Caju Limão de dia, com mesas ao ar livre" width="1680" height="1119" loading="lazy" decoding="async">
             </div>
             <figcaption class="gallery-caption">
               <h3>Boteco em Brasília</h3>
@@ -201,14 +237,51 @@
         </div>
       </div>
     </section>
+
+    <section class="home-farewell" aria-labelledby="despedida">
+      <div class="wrap">
+        <h2 class="farewell-sign" id="despedida"><span>Boteco</span> Caju Limão</h2>
+        <p>O Caju Limão não é só um bar, é um encontro. É o lugar onde cada brinde tem significado e cada cliente se torna parte da casa. Obrigado por dividir esse momento com a gente. <strong>Você é o que torna tudo isso especial.</strong></p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>Boteco Caju Limão · Brasília, DF</p>
-      <div class="footer-links">
+      <a class="footer-seal" href="#top" aria-label="Boteco Caju Limão — página inicial">
+        <img src="assets/preloader-logo.webp" alt="" width="326" height="326" loading="lazy">
+      </a>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <h2>O boteco</h2>
+        <a href="cardapio.html" data-topic>Cardápio</a>
+        <a href="delivery.html" data-topic>Delivery</a>
+        <a href="eventos.html" data-topic>Eventos</a>
         <a href="contato.html" data-topic>Contato</a>
-        <a href="#top">Voltar ao topo</a>
+      </nav>
+      <div class="footer-locations">
+        <h2>Unidades e reservas</h2>
+        <a href="unidades.html#asa-norte" data-topic>Asa Norte <span aria-hidden="true">↗</span>
+          <small>CLN 202, Bloco A, Loja 3</small>
+        </a>
+        <a href="unidades.html#sudoeste" data-topic>Sudoeste <span aria-hidden="true">↗</span>
+          <small>SIG Quadra 8, Lote 22</small>
+        </a>
+      </div>
+      <div class="footer-contact">
+        <h2>Fale com a gente</h2>
+        <a class="footer-whatsapp" href="https://wa.me/5561991235072">
+          <span>WhatsApp<small>(61) 99123-5072</small></span>
+        </a>
+        <a class="footer-instagram" href="https://instagram.com/botecocajulimao">
+          <span>Instagram<small>@botecocajulimao</small></span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div class="wrap footer-meta">
+        <small>© 2026 Boteco Caju Limão · Brasília, DF</small>
+        <p>Se beber, não dirija. Bebidas alcoólicas só para maiores de 18 anos.</p>
+        <a href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>

@@ -24,7 +24,7 @@ const botecoMenu = [
       {
         title: "Petiscos para dividir",
         items: [
-          {"name": "Tempurá de Polvo", "description": "Polvo em massa crocante com maionese da casa, barbecue de cajuína e cebolinha.", "prices": [{"label": "", "amount": 79.9}], "photo": "assets/menu/1600066.webp", "featured": true},
+          {"name": "Tempurá de Polvo", "description": "Polvo em massa crocante com maionese da casa, barbecue de cajuína e cebolinha.", "prices": [{"label": "", "amount": 79.9}], "photo": "assets/menu/1600066.webp", "featured": true, "preview": "assets/menu/destaques/1600066.webp"},
           {"name": "Rosbife Tonnato", "description": "Rosbife (150 g) com focaccia, molho tonnato, molho rôti, azeite de ervas, conserva de mostarda e pesto de caju.", "prices": [{"label": "", "amount": 79.9}], "photo": "assets/menu/1523232.webp"},
           {"name": "Barriga à pururuca", "description": "Barriga de porco crocante (200 g) servida com limão.", "prices": [{"label": "", "amount": 39.9}], "photo": "assets/menu/1523233.webp"},
           {"name": "Dumpling de Porco · 5 un", "description": "Guiozas grelhados de porco com ponzu de caju, azeite de ervas e óleo de pimenta suave.", "prices": [{"label": "", "amount": 37.9}], "photo": "assets/menu/1523234.webp"},
@@ -383,7 +383,7 @@ const botecoMenu = [
       {
         title: "Espumantes",
         items: [
-          {"name": "Itália · Vulcanici Brut Rosé", "prices": [{"label": "", "amount": 179.9}], "photo": "assets/menu/1534115.webp", "featured": true},
+          {"name": "Itália · Vulcanici Brut Rosé", "prices": [{"label": "", "amount": 179.9}], "photo": "assets/menu/1534115.webp", "featured": true, "preview": "assets/menu/destaques/1534115.webp"},
           {"name": "Brasil ·  1913 Branco Brut", "description": "Chardonnay da Aurora, de Bento Gonçalves.", "prices": [{"label": "", "amount": 119.9}], "photo": "assets/menu/1523396.webp"},
           {"name": "Brasil · 1913 Brut Rosé", "description": "Pinot Noir e Riesling da Aurora, de Bento Gonçalves.", "prices": [{"label": "", "amount": 119.9}], "photo": "assets/menu/1523397.webp"},
           {"name": "França · Piper Heidsieck Champagne", "description": "Champagne Cuvée Brut.", "prices": [{"label": "", "amount": 749.9}], "photo": "assets/menu/1523398.webp"},
@@ -392,7 +392,7 @@ const botecoMenu = [
       {
         title: "Vinhos brancos",
         items: [
-          {"name": "Argentina · Clara Benegas Chardonnay", "prices": [{"label": "", "amount": 169.9}], "photo": "assets/menu/1523399.webp", "featured": true},
+          {"name": "Argentina · Clara Benegas Chardonnay", "prices": [{"label": "", "amount": 169.9}], "photo": "assets/menu/1523399.webp", "featured": true, "preview": "assets/menu/destaques/1523399.webp"},
           {"name": "Argentina · Malacara Chardonnay", "prices": [{"label": "", "amount": 179.9}], "photo": "assets/menu/1523400.webp"},
           {"name": "França · Maison Goichot Petit Chablis", "prices": [{"label": "", "amount": 579.9}], "photo": "assets/menu/1534111.webp"},
           {"name": "Itália · Collezione Pinot Grigio Delle DOC", "prices": [{"label": "", "amount": 189.9}], "photo": "assets/menu/1523404.webp"},
@@ -411,7 +411,7 @@ const botecoMenu = [
       {
         title: "Vinhos tintos",
         items: [
-          {"name": "Argentina · Catena Malbec", "prices": [{"label": "", "amount": 359.9}], "photo": "assets/menu/1523409.webp", "featured": true},
+          {"name": "Argentina · Catena Malbec", "prices": [{"label": "", "amount": 359.9}], "photo": "assets/menu/1523409.webp", "featured": true, "preview": "assets/menu/destaques/1523409.webp"},
           {"name": "Argentina · Angelica Zapata", "prices": [{"label": "", "amount": 719.9}], "photo": "assets/menu/1523411.webp"},
           {"name": "Argentina · Malacara Malbec", "prices": [{"label": "", "amount": 179.9}], "photo": "assets/menu/1523410.webp"},
           {"name": "Chile · Chaka Carmenere", "prices": [{"label": "", "amount": 144.9}], "photo": "assets/menu/1523412.webp"},
@@ -445,7 +445,7 @@ const botecoMenu = [
         title: "Lojinha do Caju",
         note: "Vestuário e casa.",
         items: [
-          {"name": "T-shirt Caju off-white", "description": "Camiseta de algodão.", "prices": [{"label": "", "amount": 119.9}], "photo": "assets/menu/1568980.webp", "featured": true},
+          {"name": "T-shirt Caju off-white", "description": "Camiseta de algodão.", "prices": [{"label": "", "amount": 119.9}], "photo": "assets/menu/1568980.webp", "featured": true, "preview": "assets/menu/destaques/1568980.webp"},
           {"name": "T-shirt Caju Verde Militar", "description": "Camiseta de algodão.", "prices": [{"label": "", "amount": 119.9}], "photo": "assets/menu/1568981.webp"},
           {"name": "Boné Cajuzinho Verde Militar", "prices": [{"label": "", "amount": 79.9}], "photo": "assets/menu/1568983.webp", "featured": true},
           {"name": "Boné Alma de Boteco Areia", "prices": [{"label": "", "amount": 79.9}], "photo": "assets/menu/1568984.webp"},

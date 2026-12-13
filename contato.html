@@ -3,16 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html.is-loading,
+    html.is-loading body {
+      background-color: #16290f;
+    }
+    html.is-loading body > :not(.site-preloader) {
+      visibility: hidden;
+    }
+  </style>
+  <script>
+    (() => {
+      const navType = performance.getEntriesByType('navigation')[0]?.type;
+      let entered = false;
+      let transitioning = false;
+      try {
+        entered = sessionStorage.getItem('caju_site_entered') === '1';
+        const ts = sessionStorage.getItem('caju_page_transition');
+        transitioning = navType === 'navigate' && ts !== null && Number.isFinite(Number(ts)) && (Date.now() - Number(ts)) < 10000;
+      } catch {}
+      let fromOutside = !document.referrer;
+      if (!fromOutside && location.protocol !== 'file:') {
+        try { fromOutside = new URL(document.referrer).origin !== location.origin; } catch { fromOutside = true; }
+      } else if (location.protocol === 'file:') {
+        fromOutside = true;
+      }
+      const firstContact = navType !== 'back_forward' && !entered && fromOutside;
+      if (navType === 'reload' || firstContact || transitioning) {
+        document.documentElement.classList.add('is-loading');
+      }
+    })();
+  </script>
   <title>Contato | Boteco Caju Limão</title>
   <meta name="description" content="Fale com o Boteco Caju Limão em Brasília pelo WhatsApp ou Instagram.">
+  <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/contato.html">
   <meta name="theme-color" content="#16290f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Boteco Caju Limão">
+  <meta property="og:url" content="https://bmartinsjoao.github.io/CAJULIMAO/contato.html">
   <meta property="og:title" content="Contato | Boteco Caju Limão">
   <meta property="og:description" content="Fale com o Boteco Caju Limão em Brasília pelo WhatsApp ou Instagram.">
-  <meta property="og:image" content="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg">
-  <meta property="og:image:alt" content="Boteco Caju Limão no Sudoeste">
+  <meta property="og:image" content="https://bmartinsjoao.github.io/CAJULIMAO/assets/hero.jpg">
+  <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +55,7 @@
   <script src="script.js" defer></script>
 </head>
 <body id="top">
-  <script src="navigation.js"></script>
+  <script src="navigation.js" onerror="document.documentElement.classList.remove('is-loading')"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -66,7 +99,7 @@
   <main class="topic-page" id="conteudo" tabindex="-1">
     <section class="section" aria-labelledby="contato">
       <div class="wrap">
-        <h1 id="contato">Fale com a casa</h1>
+        <h1 id="contato" tabindex="-1">Fale com a casa</h1>
         <p class="section-intro">Boteco Caju Limão · Brasília, DF</p>
         <div class="actions">
           <a class="button button-dark" href="https://wa.me/5561991235072">WhatsApp · (61) 99123-5072</a>
@@ -78,9 +111,40 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>Boteco Caju Limão · Brasília, DF</p>
-      <div class="footer-links">
-        <a href="#top">Voltar ao topo</a>
+      <a class="footer-seal" href="index.html" data-topic aria-label="Boteco Caju Limão — página inicial">
+        <img src="assets/preloader-logo.webp" alt="" width="326" height="326" loading="lazy">
+      </a>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <h2>O boteco</h2>
+        <a href="cardapio.html" data-topic>Cardápio</a>
+        <a href="delivery.html" data-topic>Delivery</a>
+        <a href="eventos.html" data-topic>Eventos</a>
+        <a href="#top" aria-current="page">Contato</a>
+      </nav>
+      <div class="footer-locations">
+        <h2>Unidades e reservas</h2>
+        <a href="unidades.html#asa-norte" data-topic>Asa Norte <span aria-hidden="true">↗</span>
+          <small>CLN 202, Bloco A, Loja 3</small>
+        </a>
+        <a href="unidades.html#sudoeste" data-topic>Sudoeste <span aria-hidden="true">↗</span>
+          <small>SIG Quadra 8, Lote 22</small>
+        </a>
+      </div>
+      <div class="footer-contact">
+        <h2>Fale com a gente</h2>
+        <a class="footer-whatsapp" href="https://wa.me/5561991235072">
+          <span>WhatsApp<small>(61) 99123-5072</small></span>
+        </a>
+        <a class="footer-instagram" href="https://instagram.com/botecocajulimao">
+          <span>Instagram<small>@botecocajulimao</small></span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div class="wrap footer-meta">
+        <small>© 2026 Boteco Caju Limão · Brasília, DF</small>
+        <p>Se beber, não dirija. Bebidas alcoólicas só para maiores de 18 anos.</p>
+        <a href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>

@@ -3,16 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html.is-loading,
+    html.is-loading body {
+      background-color: #16290f;
+    }
+    html.is-loading body > :not(.site-preloader) {
+      visibility: hidden;
+    }
+  </style>
+  <script>
+    (() => {
+      const navType = performance.getEntriesByType('navigation')[0]?.type;
+      let entered = false;
+      let transitioning = false;
+      try {
+        entered = sessionStorage.getItem('caju_site_entered') === '1';
+        const ts = sessionStorage.getItem('caju_page_transition');
+        transitioning = navType === 'navigate' && ts !== null && Number.isFinite(Number(ts)) && (Date.now() - Number(ts)) < 10000;
+      } catch {}
+      let fromOutside = !document.referrer;
+      if (!fromOutside && location.protocol !== 'file:') {
+        try { fromOutside = new URL(document.referrer).origin !== location.origin; } catch { fromOutside = true; }
+      } else if (location.protocol === 'file:') {
+        fromOutside = true;
+      }
+      const firstContact = navType !== 'back_forward' && !entered && fromOutside;
+      if (navType === 'reload' || firstContact || transitioning) {
+        document.documentElement.classList.add('is-loading');
+      }
+    })();
+  </script>
   <title>Eventos | Boteco Caju Limão</title>
   <meta name="description" content="Organize seu aniversário, confraternização ou happy hour no Boteco Caju Limão em Brasília.">
+  <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/eventos.html">
   <meta name="theme-color" content="#16290f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Boteco Caju Limão">
+  <meta property="og:url" content="https://bmartinsjoao.github.io/CAJULIMAO/eventos.html">
   <meta property="og:title" content="Eventos | Boteco Caju Limão">
   <meta property="og:description" content="Organize seu aniversário, confraternização ou happy hour no Boteco Caju Limão em Brasília.">
-  <meta property="og:image" content="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg">
-  <meta property="og:image:alt" content="Boteco Caju Limão no Sudoeste">
+  <meta property="og:image" content="https://bmartinsjoao.github.io/CAJULIMAO/assets/eventos/brinde.jpg">
+  <meta property="og:image:alt" content="Quatro amigas brindam no Boteco Caju Limão">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,8 +54,8 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body id="top">
-  <script src="navigation.js"></script>
+<body id="top" data-page="eventos">
+  <script src="navigation.js" onerror="document.documentElement.classList.remove('is-loading')"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -63,28 +96,140 @@
     </div>
   </header>
 
-  <main class="topic-page" id="conteudo" tabindex="-1">
-    <section class="section event-section" aria-labelledby="eventos">
+  <main class="events-page" id="conteudo" tabindex="-1">
+    <section class="event-section" aria-labelledby="eventos">
       <div class="wrap event-layout">
         <div class="event-copy">
-          <h1 id="eventos" tabindex="-1">Eventos no Caju Limão</h1>
-          <p>Aniversário, confraternização ou happy hour com a turma. Conte pra nossa equipe a data, a unidade de preferência e o número de pessoas.</p>
-          <a class="button button-warm" href="https://eventoscajupar.netlify.app/">Planejar evento</a>
+          <span class="event-kicker">Asa Norte &nbsp;·&nbsp; Sudoeste</span>
+          <h1 id="eventos" tabindex="-1">Seu evento no <span>Caju Limão<svg viewBox="0 0 390 24" aria-hidden="true"><path d="M3 20Q153 -5 385 10Q215 5 33 22Q175 3 355 11"/></svg></span></h1>
+          <p>Aniversário, happy hour ou confraternização da firma? Junte a turma pra dividir os petiscos e brindar com a gente em Brasília.</p>
+          <div class="actions">
+            <a class="button button-warm" href="https://eventoscajupar.netlify.app/">Planejar evento&nbsp; <span aria-hidden="true">↗</span></a>
+            <a class="button button-light-outline" href="#menus">Ver os menus&nbsp; <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
-        <figure class="editorial-photo" data-optional-photo>
-          <img src="https://multfoods.com.br/wp-content/uploads/2025/06/Boteco-Caju-Limao-inaugura-no-Sudoeste_DeBoa-Brasilia-1.jpg" alt="Unidade do Boteco Caju Limão no Sudoeste" loading="lazy" decoding="async">
-          <figcaption>Unidade Sudoeste · Foto divulgada pelo Grupo Mult Foods</figcaption>
-        </figure>
+        <div class="event-album" role="group" aria-label="Fotos do boteco" aria-roledescription="carrossel">
+          <div class="event-prints">
+            <img src="assets/eventos/brinde.jpg" srcset="assets/eventos/brinde-600.webp 600w, assets/eventos/brinde-960.webp 960w" sizes="(max-width: 36rem) calc(84vw - 2.5rem), (max-width: 48rem) 28rem, min(38vw, 28rem)" width="1122" height="1402" alt="Quatro amigas brindam com drinques no boteco" fetchpriority="high">
+            <img src="assets/eventos/mesa.jpg" srcset="assets/eventos/mesa-600.webp 600w, assets/eventos/mesa-960.webp 960w" sizes="(max-width: 36rem) calc(84vw - 2.5rem), (max-width: 48rem) 28rem, min(38vw, 28rem)" fetchpriority="low" decoding="async" width="1080" height="1215" alt="Amigos conversam em volta da mesa entre as palmeiras" aria-hidden="true">
+            <img src="assets/eventos/letreiro.jpg" srcset="assets/eventos/letreiro-600.webp 600w, assets/eventos/letreiro-960.webp 960w" sizes="(max-width: 36rem) calc(84vw - 2.5rem), (max-width: 48rem) 28rem, min(38vw, 28rem)" fetchpriority="low" decoding="async" width="1080" height="1440" alt="Duas mãos em frente ao letreiro iluminado do Caju Limão" aria-hidden="true">
+            <svg viewBox="0 0 84 84" aria-hidden="true"><path d="M11 44 19 5M29 52 62 19M39 70 79 63"/></svg>
+          </div>
+          <div class="event-controls" hidden>
+            <button type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap event-menus" id="menus" aria-labelledby="menus-title">
+      <span class="event-kicker">Confraternizações · Fim de ano 2026</span>
+      <h2 id="menus-title" data-split-text>Menus para a turma</h2>
+      <p>Para grupos a partir de 15 pessoas, com até 3 horas de evento.</p>
+      <div class="event-planner">
+        <fieldset>
+          <legend>Escolha o menu</legend>
+          <label>
+            <input type="radio" name="menu-evento" value="Almoço" data-price="11990" checked>
+            <span>Almoço</span><strong>R$ 119,90</strong>
+            <small>Um petisco, um prato principal, uma sobremesa e bebidas sem álcool. Que tal risole de rabada, arroz de cupim e pudim de doce de leite?</small>
+          </label>
+          <label>
+            <input type="radio" name="menu-evento" value="Especial" data-price="18990">
+            <span>Especial</span><strong>R$ 189,90</strong>
+            <small>Petiscos de boteco pra compartilhar, com bebidas alcoólicas e sem álcool. Uma pedida pro happy hour depois do trabalho.</small>
+          </label>
+          <label>
+            <input type="radio" name="menu-evento" value="Premium" data-price="23990">
+            <span>Premium</span><strong>R$ 239,90</strong>
+            <small>Outra seleção de petiscos e pratos da casa, com bebidas alcoólicas e sem álcool. Peça à equipe a lista de pratos e drinques da sua data.</small>
+          </label>
+          <p>Valores por pessoa, sem a taxa de serviço.</p>
+        </fieldset>
+        <div class="event-receipt" hidden>
+          <h3>Simule seu evento</h3>
+          <label for="event-unit">Unidade</label>
+          <select id="event-unit">
+            <option>Asa Norte</option>
+            <option>Sudoeste</option>
+          </select>
+          <label for="event-count">Quantas pessoas?</label>
+          <div class="event-stepper">
+            <button type="button" aria-label="Diminuir uma pessoa">−</button>
+            <input id="event-count" type="number" inputmode="numeric" min="15" step="1" value="15" required>
+            <button type="button" aria-label="Adicionar uma pessoa">+</button>
+          </div>
+          <div class="event-total" aria-live="polite" aria-atomic="true">
+            <span></span>
+            <strong></strong>
+          </div>
+          <p>Estimativa sem serviço e adicionais. Confirme o valor e a disponibilidade com a equipe.</p>
+          <a class="button button-dark" href="https://wa.me/5561991235072">Consultar pelo WhatsApp&nbsp; <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap event-faq" aria-labelledby="event-questions">
+      <h2 id="event-questions" data-split-text>Antes do brinde</h2>
+      <div>
+        <details>
+          <summary>Como peço uma proposta?</summary>
+          <p>No <a href="https://eventoscajupar.netlify.app/">formulário de eventos</a>, escolha Boteco Caju Limão e informe a ocasião, o tamanho do grupo, a data e o horário. Inclua a unidade e o menu de preferência nas observações. A equipe entra em contato para combinar os detalhes.</p>
+        </details>
+        <details>
+          <summary>E se a turma tiver menos de 15 pessoas?</summary>
+          <p>Para um grupo menor, <a href="unidades.html" data-topic>consulte as reservas de mesa</a> na Asa Norte ou no Sudoeste e escolha seus pedidos no <a href="cardapio.html" data-topic>cardápio da casa</a>.</p>
+        </details>
+        <details>
+          <summary>Posso incluir chope e drinques no almoço?</summary>
+          <p>Sim, as bebidas alcoólicas são cobradas à parte no menu Almoço. Informe sua preferência no pedido de proposta para receber o valor com esse adicional.</p>
+        </details>
+        <details>
+          <summary>Como aviso sobre restrições alimentares?</summary>
+          <p>Descreva as restrições no campo de informações adicionais do formulário e confirme as opções com a equipe antes de fechar o menu.</p>
+        </details>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>Boteco Caju Limão · Brasília, DF</p>
-      <div class="footer-links">
+      <a class="footer-seal" href="index.html" data-topic aria-label="Boteco Caju Limão — página inicial">
+        <img src="assets/preloader-logo.webp" alt="" width="326" height="326" loading="lazy">
+      </a>
+      <nav class="footer-nav" aria-label="Rodapé">
+        <h2>O boteco</h2>
+        <a href="cardapio.html" data-topic>Cardápio</a>
+        <a href="delivery.html" data-topic>Delivery</a>
+        <a href="#top" aria-current="page">Eventos</a>
         <a href="contato.html" data-topic>Contato</a>
-        <a href="#top">Voltar ao topo</a>
+      </nav>
+      <div class="footer-locations">
+        <h2>Unidades e reservas</h2>
+        <a href="unidades.html#asa-norte" data-topic>Asa Norte <span aria-hidden="true">↗</span>
+          <small>CLN 202, Bloco A, Loja 3</small>
+        </a>
+        <a href="unidades.html#sudoeste" data-topic>Sudoeste <span aria-hidden="true">↗</span>
+          <small>SIG Quadra 8, Lote 22</small>
+        </a>
+      </div>
+      <div class="footer-contact">
+        <h2>Fale com a gente</h2>
+        <a class="footer-whatsapp" href="https://wa.me/5561991235072">
+          <span>WhatsApp<small>(61) 99123-5072</small></span>
+        </a>
+        <a class="footer-instagram" href="https://instagram.com/botecocajulimao">
+          <span>Instagram<small>@botecocajulimao</small></span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div class="wrap footer-meta">
+        <small>© 2026 Boteco Caju Limão · Brasília, DF</small>
+        <p>Se beber, não dirija. Bebidas alcoólicas só para maiores de 18 anos.</p>
+        <a href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
