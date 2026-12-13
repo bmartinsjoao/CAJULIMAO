@@ -51,14 +51,14 @@
     <div class="site-preloader-brand" aria-hidden="true">
       <div class="site-preloader-text"></div>
       <div class="site-preloader-core">
-        <img class="site-preloader-logo" src="assets/preloader-logo.webp" alt="" width="326" height="326"
-             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'site-preloader-logo-fallback',textContent:'Caju Limão'}))">
+        <img class="site-preloader-logo" src="assets/preloader-logo.webp" alt="" width="326" height="326">
       </div>
     </div>`;
 
   function showLoader(markup, message) {
     const overlay = document.createElement('div');
     overlay.className = 'site-preloader';
+    // Somente os dois modelos fixos da marca. Mensagens usam textContent.
     overlay.innerHTML = markup;
 
     const status = document.createElement('p');
@@ -99,10 +99,11 @@
     }
 
     if (animate && !reducedMotion.matches) {
-      const leaveDelay = overlay.querySelector('.site-preloader-brand') ? 620 : 940;
       overlay.setAttribute('aria-hidden', 'true');
       overlay.classList.add('is-leaving');
-      window.setTimeout(() => overlay.remove(), leaveDelay);
+      const exit = overlay.getAnimations?.().find(animation => animation.animationName === 'curtain-exit');
+      if (exit) exit.finished.then(() => overlay.remove(), () => overlay.remove());
+      else window.setTimeout(() => overlay.remove(), 250);
     } else {
       overlay.remove();
     }
@@ -110,6 +111,13 @@
 
   function createTopicOverlay(settled = false) {
     const overlay = showLoader(brandMarkup, 'Abrindo a página');
+    const logo = overlay.querySelector('img');
+    logo.addEventListener('error', () => {
+      const text = document.createElement('span');
+      text.className = 'site-preloader-logo-fallback';
+      text.textContent = BRAND_NAME;
+      logo.replaceWith(text);
+    }, { once: true });
     if (settled) overlay.classList.add('is-settled');
 
     const ring = overlay.querySelector('.site-preloader-text');
@@ -129,20 +137,20 @@
     return overlay;
   }
 
-  async function showPageIntro(overlay = showLoader(introMarkup, 'Carregando o Boteco Caju Limão')) {
-    loader = overlay;
+  async function showPageIntro() {
+    const overlay = showLoader(introMarkup, 'Carregando o Boteco Caju Limão');
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const progress = overlay.querySelector('.site-preloader-progress span');
-    const fillAnimation = progress.getAnimations().find(({ animationName }) => animationName === 'fill-preloader-progress');
-    const introFinished = fillAnimation ? fillAnimation.finished.catch(() => {}) : wait(350);
-    const pageLoaded = document.readyState === 'complete'
-      ? Promise.resolve()
-      : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+    const fillAnimation = progress.getAnimations?.().find(({ animationName }) => animationName === 'fill-preloader-progress');
+    const introFinished = fillAnimation?.finished.catch(() => {});
+    const contentReady = document.readyState === 'loading'
+      ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
+      : Promise.resolve();
     let timeout;
 
     await Promise.race([
-      Promise.all([introFinished, pageLoaded]),
-      new Promise((resolve) => { timeout = window.setTimeout(resolve, 6500); }),
+      Promise.all([introFinished, contentReady]),
+      new Promise((resolve) => { timeout = window.setTimeout(resolve, 3000); }),
     ]);
 
     window.clearTimeout(timeout);
@@ -216,6 +224,15 @@
       const curr = document.head.querySelector(selector);
       if (next && curr) curr.setAttribute(attr, next.getAttribute(attr));
     }
+
+    const schema = 'script[type="application/ld+json"]';
+    document.head.querySelectorAll(schema).forEach(node => node.remove());
+    for (const data of doc.head.querySelectorAll(schema)) {
+      const node = document.createElement('script');
+      node.type = 'application/ld+json';
+      node.textContent = data.textContent;
+      document.head.append(node);
+    }
   }
 
   function swapBodyContent(doc) {
@@ -255,9 +272,13 @@
     const duration = showTopicTransition();
     const minWait = wait(duration);
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch(destination.href, { credentials: 'same-origin' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const response = await fetch(destination.href, { mode: 'same-origin', signal: controller.signal });
+      if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) {
+        throw new Error('Página indisponível');
+      }
 
       const html = await response.text();
       const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -273,7 +294,10 @@
         scriptPromises.push(loadScriptOnce('home.js'));
       }
 
-      await Promise.all([minWait, ...scriptPromises]);
+      const aborted = new Promise((_, reject) => {
+        controller.signal.addEventListener('abort', () => reject(controller.signal.reason), { once: true });
+      });
+      await Promise.race([Promise.all([minWait, ...scriptPromises]), aborted]);
 
       if (push) {
         history.pushState({ url: destination.href }, '', destination.href);
@@ -291,12 +315,17 @@
 
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       hideLoader(true, destination.hash);
+      const target = document.getElementById(destination.hash.slice(1));
+      const focus = target?.hasAttribute('tabindex') ? target : document.querySelector('main');
+      focus?.focus({ preventScroll: true });
     } catch {
       try {
         sessionStorage.setItem(TRANSITION_KEY, String(Date.now()));
       } catch {}
-      window.location.assign(destination.href);
+      if (location.href === destination.href) window.location.reload();
+      else window.location.assign(destination.href);
     } finally {
+      window.clearTimeout(timeout);
       isNavigating = false;
     }
   }
@@ -347,19 +376,13 @@
   }
 
   const isFirstContact = navigationType !== 'back_forward' && !hasEnteredSite && fromOutsideSite;
-  const homeIntro = document.querySelector('#home-intro:not([hidden])');
-  if (homeIntro || navigationType === 'reload' || isFirstContact) {
-    showPageIntro(homeIntro ?? undefined);
+  if (navigationType === 'reload' || isFirstContact) {
+    showPageIntro().catch(() => hideLoader(false));
   } else if (hasTopicTransition) {
     showTopicExit();
   } else {
     root.classList.remove('is-loading');
   }
-
-  window.addEventListener('load', () => {
-    const warmBadge = new Image();
-    warmBadge.src = 'assets/preloader-logo.webp';
-  }, { once: true });
 
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

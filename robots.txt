@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /CAJULIMAO/
+
+Sitemap: https://bmartinsjoao.github.io/CAJULIMAO/sitemap.xml

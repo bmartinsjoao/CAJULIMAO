@@ -3,37 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    html.is-loading,
-    html.is-loading body {
-      background-color: #16290f;
-    }
-    html.is-loading body > :not(.site-preloader) {
-      visibility: hidden;
-    }
-  </style>
-  <script>
-    (() => {
-      const navType = performance.getEntriesByType('navigation')[0]?.type;
-      let entered = false;
-      let transitioning = false;
-      try {
-        entered = sessionStorage.getItem('caju_site_entered') === '1';
-        const ts = sessionStorage.getItem('caju_page_transition');
-        transitioning = navType === 'navigate' && ts !== null && Number.isFinite(Number(ts)) && (Date.now() - Number(ts)) < 10000;
-      } catch {}
-      let fromOutside = !document.referrer;
-      if (!fromOutside && location.protocol !== 'file:') {
-        try { fromOutside = new URL(document.referrer).origin !== location.origin; } catch { fromOutside = true; }
-      } else if (location.protocol === 'file:') {
-        fromOutside = true;
-      }
-      const firstContact = navType !== 'back_forward' && !entered && fromOutside;
-      if (navType === 'reload' || firstContact || transitioning) {
-        document.documentElement.classList.add('is-loading');
-      }
-    })();
-  </script>
+  <link rel="preload" href="navigation.js" as="script">
   <title>Contato | Boteco Caju Limão</title>
   <meta name="description" content="Fale com o Boteco Caju Limão em Brasília pelo WhatsApp ou Instagram.">
   <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/contato.html">
@@ -48,14 +18,13 @@
   <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650;9..144,750;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/worksans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <script src="script.js" defer></script>
 </head>
 <body id="top">
-  <script src="navigation.js" onerror="document.documentElement.classList.remove('is-loading')"></script>
+  <script src="navigation.js"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -112,7 +81,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="footer-seal" href="index.html" data-topic aria-label="Boteco Caju Limão — página inicial">
-        <img src="assets/preloader-logo.webp" alt="" width="326" height="326" loading="lazy">
+        <img src="assets/preloader-logo.webp" srcset="assets/selo-180.webp 180w, assets/preloader-logo.webp 326w" sizes="auto, (max-width: 56rem) 6rem, clamp(8rem, 12vw, 10.5rem)" alt="" width="326" height="326" loading="lazy">
       </a>
       <nav class="footer-nav" aria-label="Rodapé">
         <h2>O boteco</h2>

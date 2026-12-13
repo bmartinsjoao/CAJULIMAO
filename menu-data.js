@@ -466,3 +466,6 @@ const botecoMenu = [
     ],
   },
 ];
+
+// O gerador da versão para impressão usa os mesmos dados do site.
+if (typeof module !== 'undefined') module.exports = botecoMenu;

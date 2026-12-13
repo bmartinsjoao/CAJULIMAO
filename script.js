@@ -61,10 +61,9 @@
 
   function getNavRefs() {
     const cardNav = document.querySelector('.card-nav');
-    const siteHeader = cardNav?.closest('.site-header');
     const navMenu = cardNav?.querySelector('details');
     const navToggle = navMenu?.querySelector('summary');
-    return { cardNav, siteHeader, navMenu, navToggle };
+    return { cardNav, navMenu, navToggle };
   }
 
   function updateHeader() {
@@ -78,7 +77,6 @@
 
   function initNav() {
     currentHeader = document.querySelector('.site-header');
-    updateHeader();
     if (globalNavBound) return;
     globalNavBound = true;
 
@@ -114,8 +112,8 @@
     });
 
     window.addEventListener('pageshow', ({ persisted }) => {
-      updateHeader();
       if (!persisted) return;
+      updateHeader();
       closeNavMenu();
     });
   }
@@ -201,11 +199,15 @@
     controls.dataset.menuReady = '1';
 
     let selectedCategory = botecoMenu[0].id;
+    let searchFrame;
     const searchableSections = getSearchableSections();
 
     function openMenuItem({ name, photo, description, prices }) {
       const image = createElement('img', 'menu-dialog-photo');
       image.alt = '';
+      image.addEventListener('error', () => {
+        image.replaceWith(createElement('p', 'menu-photo-error', 'Foto indisponível no momento.'));
+      }, { once: true });
       image.src = photo;
       dialogMedia.replaceChildren(image);
       dialogTitle.textContent = name;
@@ -220,7 +222,9 @@
       button.type = 'button';
       button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-controls', dialog.id);
-      button.setAttribute('aria-label', `Ver foto e detalhes de ${entry.name}`);
+      if (className === 'menu-item-photo') {
+        button.setAttribute('aria-label', `Ver foto e detalhes de ${entry.name}`);
+      }
       button.addEventListener('click', () => openMenuItem(entry));
 
       const image = createElement('img', 'menu-food-photo');
@@ -229,13 +233,14 @@
       image.height = 160;
       image.loading = 'lazy';
       image.decoding = 'async';
-      // Reuse the gallery image for featured dishes. The dialog always opens the original.
+      // Reutiliza a foto dos destaques na lista. O diálogo abre a original.
       const preview = entry.preview || (entry.featured
         ? entry.photo
         : entry.photo.replace('assets/menu/', 'assets/menu/mini/'));
-      if (preview !== entry.photo) {
-        image.addEventListener('error', () => { image.src = entry.photo; }, { once: true });
-      }
+      image.addEventListener('error', () => {
+        if (image.getAttribute('src') !== entry.photo) image.src = entry.photo;
+        else image.replaceWith(createElement('span', 'menu-photo-error', 'Detalhes'));
+      });
       image.src = preview;
       button.append(image);
       return button;
@@ -323,6 +328,7 @@
       face.append(createElement('span', 'menu-category-label', name));
       button.append(face);
       button.addEventListener('click', (event) => {
+        cancelAnimationFrame(searchFrame);
         if (event.pointerType === 'touch' && motionAllowed.matches) {
           button.classList.add('is-tapped');
           window.setTimeout(() => button.classList.remove('is-tapped'), 450);
@@ -385,8 +391,12 @@
       }
     }
 
-    search.addEventListener('input', renderMenu);
+    search.addEventListener('input', () => {
+      cancelAnimationFrame(searchFrame);
+      searchFrame = requestAnimationFrame(renderMenu);
+    });
     clearSearch.addEventListener('click', () => {
+      cancelAnimationFrame(searchFrame);
       search.value = '';
       search.focus();
       renderMenu();
@@ -397,6 +407,9 @@
 
     renderMenu();
     controls.hidden = false;
+    const textMenu = createElement('a', 'menu-text-link', 'Cardápio em texto para leitura ou impressão');
+    textMenu.href = 'cardapio-simples.html';
+    results.after(textMenu);
   }
 
   function initEventAlbum(album) {
@@ -467,15 +480,17 @@
       const valid = count.validity.valid && Number.isSafeInteger(people * cents);
       minus.disabled = !valid || people <= Number(count.min);
       count.setAttribute('aria-invalid', String(!valid));
-      if (valid) {
-        detail.textContent = `${menu.value} · ${people} × ${currency.format(cents / 100)}`;
-        total.textContent = currency.format(people * cents / 100);
-      } else {
+      if (!valid) {
         detail.textContent = 'Informe um número inteiro a partir de 15 pessoas.';
         total.textContent = '';
+        contact.removeAttribute('href');
+        contact.setAttribute('aria-disabled', 'true');
+        return;
       }
-      const group = valid ? ` para ${people} pessoas` : '';
-      const message = `Olá! Gostaria de consultar o menu ${menu.value}${group} no Boteco Caju Limão, unidade ${unit.value}. Podem confirmar os valores e a disponibilidade?`;
+      detail.textContent = `${menu.value} · ${people} × ${currency.format(cents / 100)}`;
+      total.textContent = currency.format(people * cents / 100);
+      contact.removeAttribute('aria-disabled');
+      const message = `Olá! Gostaria de consultar o menu ${menu.value} para ${people} pessoas no Boteco Caju Limão, unidade ${unit.value}. Podem confirmar os valores e a disponibilidade?`;
       contact.href = `${whatsapp}?text=${encodeURIComponent(message)}`;
     }
 

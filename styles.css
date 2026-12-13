@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/fraunces.woff2") format("woff2");
+  font-weight: 650 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("assets/fonts/worksans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --forest: #16290f;
@@ -491,7 +505,7 @@ body[data-page="inicio"] {
 .card-nav-reserve {
   display: inline-flex;
   max-width: 100%;
-  min-height: 2.65rem;
+  min-height: 2.75rem;
   justify-self: end;
   align-items: center;
   justify-content: center;
@@ -973,6 +987,65 @@ body[data-page="inicio"] {
   display: grid;
   gap: 1rem;
   margin-block: clamp(1.25rem, 3vw, 2rem);
+}
+
+.menu-text-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding-block: .7rem;
+  font-weight: 600;
+}
+
+.menu-photo-error {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  text-align: center;
+  color: inherit;
+  font: 600 .8rem var(--body);
+}
+
+.text-menu {
+  max-width: 50rem;
+  padding-block: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.text-menu h1 {
+  max-width: none;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-block: 1rem;
+}
+
+.text-menu nav a {
+  display: inline-block;
+  padding-block: .55rem;
+}
+
+.text-menu h2, .text-menu h3 {
+  margin-block: 1.7rem .75rem;
+  break-after: avoid;
+}
+
+.text-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.text-menu li {
+  border-top: 1px solid var(--line);
+  padding-block: .7rem;
+  break-inside: avoid;
+}
+
+.text-menu li p {
+  color: var(--muted);
+}
+
+@media print {
+  .text-menu, .text-menu section { display: block; }
+  .text-menu { width: 100%; padding: 0; font-size: 10pt; }
+  .text-menu nav, .text-menu section > a { display: none; }
 }
 
 .menu-search {
@@ -1734,6 +1807,16 @@ body[data-page="inicio"] {
   margin-top: 1.4rem;
 }
 
+.event-receipt .button[aria-disabled] {
+  background: var(--muted);
+  cursor: not-allowed;
+}
+
+.event-stepper:has([aria-invalid="true"]) {
+  border-color: #8e311c;
+  outline: 1px solid #8e311c;
+}
+
 .event-faq {
   grid-template-columns: 1fr 1.6fr;
   padding-block: 3rem 5rem;
@@ -2062,7 +2145,7 @@ body[data-page="inicio"] {
   }
 
   .card-nav-links a {
-    min-height: 2.5rem;
+    min-height: 2.75rem;
   }
 
   .menu-header,
@@ -2158,6 +2241,16 @@ body[data-page="inicio"] {
   .wrap {
     width: calc(100% - 2rem);
   }
+
+  .card-nav-reserve {
+    padding-inline: .35rem;
+    font-size: .75rem;
+  }
+
+  .site-header.is-scrolled .card-nav-reserve {
+    padding-inline: .25rem;
+    font-size: .75rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2208,20 +2301,20 @@ body[data-page="inicio"] {
   .hero-wordmark > span {
     --letter-start: -.36em;
     --letter-angle: -9deg;
-    --word-delay: .55s;
+    --word-delay: .16s;
   }
 
   .hero-wordmark > span:last-child {
     --letter-start: .36em;
     --letter-angle: 9deg;
-    --word-delay: .68s;
+    --word-delay: .24s;
   }
 
   .hero-wordmark > span > span {
     display: inline-block;
     transform-origin: center bottom;
     animation: reveal-hero-letter .95s var(--ease-expo) backwards;
-    animation-delay: calc(var(--word-delay) + var(--letter-index) * 75ms);
+    animation-delay: calc(var(--word-delay) + var(--letter-index) * 60ms);
   }
 
   .hero-copy > *,
@@ -2287,7 +2380,7 @@ body[data-page="inicio"] {
 
   .site-preloader:has(.site-preloader-intro).is-leaving {
     opacity: 1;
-    animation: curtain-exit .9s forwards;
+    animation: curtain-exit .65s forwards;
   }
 
   .site-preloader-intro-mark .diamond {
@@ -2301,12 +2394,12 @@ body[data-page="inicio"] {
   .site-preloader .title-char {
     opacity: 0;
     transform: translateY(130%);
-    animation: title-char-in .75s var(--ease-expo) forwards;
+    animation: title-char-in .6s var(--ease-expo) forwards;
     animation-delay: calc(var(--d, 0) * 1ms);
   }
 
   .site-preloader-progress span {
-    animation: fill-preloader-progress 2.35s cubic-bezier(.6, 0, .2, 1) both;
+    animation: fill-preloader-progress 1.06s cubic-bezier(.6, 0, .2, 1) both;
   }
 
   .site-preloader-deco {
