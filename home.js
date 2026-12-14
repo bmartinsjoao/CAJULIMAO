@@ -24,6 +24,53 @@
     }
   }
 
+  function initScenes() {
+    const frame = document.querySelector('.hero-frame');
+    if (!frame || frame.dataset.ready) return;
+    const controls = frame.querySelector('.scene-controls');
+    const [prev, next] = controls.querySelectorAll('button');
+    const count = controls.querySelector('.scene-counter span');
+    const message = controls.querySelector('[aria-live]');
+    const toast = frame.querySelector('.hero-toast');
+    const facade = frame.querySelector('.hero-image');
+    const table = document.querySelector('.story-table').cloneNode();
+    table.className = 'hero-table';
+    table.sizes = '(max-width: 48rem) 100vw, 72vw';
+    const scenes = [toast, facade, table];
+    let index = 0;
+
+    function change(step) {
+      index = (index + step + scenes.length) % scenes.length;
+      if (index === 2 && !table.isConnected) {
+        table.loading = 'eager';
+        frame.prepend(table);
+      }
+      frame.dataset.scene = String(index);
+      count.textContent = String(index + 1).padStart(2, '0');
+      scenes.forEach((photo, n) => photo.setAttribute('aria-hidden', String(n !== index)));
+      message.textContent = (index + 1) + ' de 3. ' + scenes[index].alt;
+    }
+
+    prev.addEventListener('click', () => change(-1));
+    next.addEventListener('click', () => change(1));
+    controls.hidden = false;
+    frame.dataset.ready = '1';
+  }
+
+  function initRibbon() {
+    const ribbon = document.querySelector('.caju-ribbon');
+    if (!ribbon || ribbon.dataset.ready) return;
+    const track = ribbon.querySelector('.ribbon-track');
+    ribbon.append(track.cloneNode(true));
+    const toggle = ribbon.querySelector('button');
+    toggle.addEventListener('click', () => {
+      const paused = ribbon.classList.toggle('is-paused');
+      toggle.setAttribute('aria-label', paused ? 'Retomar faixa animada' : 'Pausar faixa animada');
+    });
+    toggle.hidden = false;
+    ribbon.dataset.ready = '1';
+  }
+
   function initReveals() {
     if (!motion.matches) return;
     prepareWordmark();
@@ -38,7 +85,7 @@
     });
 
     const blocks = document.querySelectorAll(
-      '.home-gallery-title, .gallery-card, .home-farewell .wrap > *, .footer-inner > *, .footer-meta'
+      '[data-reveal], .home-gallery-title, .gallery-card, .home-farewell .wrap > *, .footer-inner > *, .footer-meta'
     );
     for (const block of blocks) revealObserver.observe(block);
   }
@@ -86,6 +133,8 @@
       return;
     }
 
+    initScenes();
+    initRibbon();
     initReveals();
     if (!listenersBound) {
       listenersBound = true;

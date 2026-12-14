@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const menu = require('../menu-data.js');
+const menus = [require('../menu-data.js'), require('../menu-sp.js')];
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const files = fs.readdirSync(root).filter(file => file.endsWith('.html'));
@@ -52,7 +52,7 @@ test('Cada página indexável tem metadados próprios e consta no sitemap', () =
   assert.equal(descriptions.size, urls.length);
 });
 
-test('O cardápio tem preços válidos, fotos e versão de leitura atualizada', () => {
+for (const [i, menu] of menus.entries()) test('Preços e fotos do cardápio de '+(i?'São Paulo':'Brasília'), () => {
   assert.equal(new Set(menu.map(group => group.id)).size, menu.length);
   for (const group of menu) {
     for (const item of group.sections.flatMap(section => section.items)) {
@@ -61,8 +61,11 @@ test('O cardápio tem preços válidos, fotos e versão de leitura atualizada', 
       if (!item.photo) continue;
       assert(inventory.has(item.photo), item.name);
       if (item.preview) assert(inventory.has(item.preview), item.name);
-      if (!item.featured) assert(inventory.has(item.photo.replace('/menu/', '/menu/mini/')), item.name);
+      if (!item.featured && !item.preview) assert(inventory.has(item.photo.replace('/menu/', '/menu/mini/')), item.name);
     }
   }
+});
+
+test('As duas versões de leitura estão atualizadas', () => {
   execFileSync(process.execPath, [path.join(__dirname, 'gerar-cardapio.cjs'), '--check']);
 });

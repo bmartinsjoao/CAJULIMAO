@@ -290,6 +290,9 @@
       if (doc.querySelector('script[src*="menu-data.js"]') && typeof botecoMenu === 'undefined') {
         scriptPromises.push(loadScriptOnce('menu-data.js'));
       }
+      if (doc.querySelector('script[src="menu-sp.js"]') && typeof botecoMenuSP === 'undefined') {
+        scriptPromises.push(loadScriptOnce('menu-sp.js'));
+      }
       if (doc.querySelector('script[src*="home.js"]') && typeof window.cajuInitHome !== 'function') {
         scriptPromises.push(loadScriptOnce('home.js'));
       }

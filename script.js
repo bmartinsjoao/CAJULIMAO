@@ -4,7 +4,7 @@
   let headingsObserver = null;
   let globalNavBound = false;
   let currentHeader;
-  let cachedSearchableSections = null;
+  const menuCache = new WeakMap();
 
   function revealHeading(heading) {
     if (heading.dataset.splitDone === '1') return;
@@ -167,9 +167,9 @@
     return options;
   }
 
-  function getSearchableSections() {
-    if (cachedSearchableSections) return cachedSearchableSections;
-    cachedSearchableSections = botecoMenu.flatMap(({ id, sections }) => sections.map((section) => ({
+  function getSearchableSections(menu) {
+    if (menuCache.has(menu)) return menuCache.get(menu);
+    const sections = menu.flatMap(({ id, sections }) => sections.map((section) => ({
       ...section,
       categoryId: id,
       items: section.items.map((item) => ({
@@ -177,13 +177,17 @@
         searchText: normalize([item.name, item.description, ...item.prices.map(({ label }) => label)].join(' ')),
       })),
     })));
-    return cachedSearchableSections;
+    menuCache.set(menu, sections);
+    return sections;
   }
 
   function initMenu() {
-    if (typeof botecoMenu === 'undefined' || !botecoMenu.length) return;
-
     const controls = document.getElementById('menu-controls');
+    if (!controls || controls.dataset.menuReady === '1') return;
+    const sp = controls.dataset.city === 'sp';
+    const menu = sp ? (typeof botecoMenuSP !== 'undefined' && botecoMenuSP)
+      : (typeof botecoMenu !== 'undefined' && botecoMenu);
+    if (!menu?.length) return;
     const categories = document.getElementById('menu-categories');
     const search = document.getElementById('menu-query');
     const clearSearch = document.getElementById('menu-clear');
@@ -195,12 +199,12 @@
     const dialogDescription = document.getElementById('menu-dialog-description');
     const dialogPrices = document.getElementById('menu-dialog-prices');
 
-    if (!controls || controls.dataset.menuReady === '1') return;
     controls.dataset.menuReady = '1';
 
-    let selectedCategory = botecoMenu[0].id;
+    const happyHour = location.hash === '#happy-hour' && menu.find(c => c.id === 'happy-hour');
+    let selectedCategory = happyHour ? happyHour.id : menu[0].id;
     let searchFrame;
-    const searchableSections = getSearchableSections();
+    const searchableSections = getSearchableSections(menu);
 
     function openMenuItem({ name, photo, description, prices }) {
       const image = createElement('img', 'menu-dialog-photo');
@@ -319,7 +323,7 @@
       ], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' });
     }
 
-    const categoryButtons = botecoMenu.map(({ id, name }, index) => {
+    const categoryButtons = menu.map(({ id, name }, index) => {
       const button = createElement('button', 'menu-category');
       button.type = 'button';
       button.setAttribute('aria-controls', 'menu-results');
@@ -352,7 +356,12 @@
       for (const { button } of categoryButtons) {
         button.setAttribute('aria-pressed', String(button === activeButton));
       }
+      controls.classList.toggle('is-searching', isSearching);
       moveCategoryDot(activeButton);
+      if (activeButton && categories.scrollWidth > categories.clientWidth) {
+        categories.scrollLeft = activeButton.offsetLeft - categories.offsetLeft
+          - (categories.clientWidth - activeButton.offsetWidth) / 2;
+      }
       clearSearch.hidden = !search.value;
 
       if (!isSearching) {
@@ -405,10 +414,10 @@
       if (event.target === dialog) dialog.close();
     });
 
-    renderMenu();
     controls.hidden = false;
+    renderMenu();
     const textMenu = createElement('a', 'menu-text-link', 'Cardápio em texto para leitura ou impressão');
-    textMenu.href = 'cardapio-simples.html';
+    textMenu.href = sp ? 'cardapio-sp-simples.html' : 'cardapio-simples.html';
     results.after(textMenu);
   }
 
@@ -481,7 +490,7 @@
       minus.disabled = !valid || people <= Number(count.min);
       count.setAttribute('aria-invalid', String(!valid));
       if (!valid) {
-        detail.textContent = 'Informe um número inteiro a partir de 15 pessoas.';
+        detail.textContent = `Informe um número inteiro a partir de ${count.min} pessoas.`;
         total.textContent = '';
         contact.removeAttribute('href');
         contact.setAttribute('aria-disabled', 'true');

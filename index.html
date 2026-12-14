@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="navigation.js" as="script">
-  <link rel="preload" as="image" imagesrcset="assets/home/fachada-entrada-900.webp 900w, assets/home/fachada-entrada-1333.webp 1333w" imagesizes="100vw" fetchpriority="high">
-  <title>Boteco Caju Limão em Brasília | Cardápio e reservas</title>
-  <meta name="description" content="Conheça o Boteco Caju Limão em Brasília. Veja o cardápio, reserve na Asa Norte ou no Sudoeste, consulte horários e organize seu evento.">
+  <link rel="preload" as="image" imagesrcset="assets/eventos/brinde-600.webp 600w, assets/eventos/brinde-960.webp 960w" imagesizes="(max-width: 48rem) 100vw, 72vw" fetchpriority="high">
+  <title>Boteco Caju Limão | Brasília e São Paulo</title>
+  <meta name="description" content="Conheça o Boteco Caju Limão na Asa Norte, no Sudoeste e no Itaim Bibi. Veja os cardápios, reserve sua mesa, peça delivery ou organize um evento.">
   <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/">
   <meta name="theme-color" content="#16290f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Boteco Caju Limão">
   <meta property="og:url" content="https://bmartinsjoao.github.io/CAJULIMAO/">
-  <meta property="og:title" content="Boteco Caju Limão em Brasília">
-  <meta property="og:description" content="Cardápio, reservas, eventos e delivery na Asa Norte e no Sudoeste.">
+  <meta property="og:title" content="Boteco Caju Limão em Brasília e São Paulo">
+  <meta property="og:description" content="Cardápios, reservas, eventos e delivery na Asa Norte, no Sudoeste e no Itaim Bibi.">
   <meta property="og:image" content="https://bmartinsjoao.github.io/CAJULIMAO/assets/hero.jpg">
   <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
@@ -82,10 +82,39 @@
         ]
       },
       {
+        "@type": "Restaurant",
+        "@id": "https://bmartinsjoao.github.io/CAJULIMAO/unidades.html#itaim-bibi",
+        "name": "Boteco Caju Limão Itaim Bibi",
+        "url": "https://bmartinsjoao.github.io/CAJULIMAO/unidades.html#itaim-bibi",
+        "servesCuisine": "Brasileira",
+        "telephone": "+55 61 99123-5072",
+        "acceptsReservations": "https://reservation.getin.app/L6YMqj63",
+        "hasMenu": {"@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio-sp.html#cardapio"},
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Rua+Pedroso+Alvarenga+1111+Itaim+Bibi+S%C3%A3o+Paulo",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Pedroso Alvarenga, 1111, Itaim Bibi",
+          "addressLocality": "São Paulo",
+          "addressRegion": "SP",
+          "postalCode": "04531-012",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday"], "opens": "11:30", "closes": "00:00"},
+          {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday"], "opens": "11:30", "closes": "02:00"}
+        ]
+      },
+      {
         "@type": "Menu",
         "@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio",
         "url": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio",
-        "name": "Cardápio do Boteco Caju Limão"
+        "name": "Cardápio do Boteco Caju Limão em Brasília"
+      },
+      {
+        "@type": "Menu",
+        "@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio-sp.html#cardapio",
+        "url": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio-sp.html",
+        "name": "Cardápio do Boteco Caju Limão em São Paulo"
       }
     ]
   }
@@ -114,6 +143,7 @@
             <ul class="card-nav-links">
               <li><a href="unidades.html#asa-norte" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Asa Norte</a></li>
               <li><a href="unidades.html#sudoeste" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Sudoeste</a></li>
+              <li><a href="unidades.html#itaim-bibi" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Itaim Bibi</a></li>
             </ul>
           </div>
           <div class="card-nav-card">
@@ -135,23 +165,62 @@
 
   <main class="home-page" id="conteudo" tabindex="-1">
     <section class="hero" aria-labelledby="titulo">
-      <div class="hero-frame">
-        <img class="hero-image" src="assets/home/fachada-entrada.jpg" srcset="assets/home/fachada-entrada-900.webp 900w, assets/home/fachada-entrada-1333.webp 1333w" sizes="100vw" alt="Fachada do Boteco Caju Limão com o letreiro iluminado entre palmeiras" width="1333" height="2000" fetchpriority="high">
+      <div class="hero-frame" data-scene="0">
+        <img data-home-art class="hero-toast" src="assets/eventos/brinde.jpg" srcset="assets/eventos/brinde-600.webp 600w, assets/eventos/brinde-960.webp 960w" sizes="(max-width: 48rem) 100vw, 72vw" alt="Quatro amigas brindam com as jarrinhas do Caju Limão" width="1122" height="1402" fetchpriority="high">
+        <img class="hero-image" loading="lazy" src="assets/home/fachada-entrada.jpg" srcset="assets/home/fachada-entrada-900.webp 900w, assets/home/fachada-entrada-1333.webp 1333w" sizes="100vw" alt="Fachada do Boteco Caju Limão com o letreiro iluminado entre palmeiras" width="1333" height="2000" decoding="async" fetchpriority="low" aria-hidden="true">
+        <div class="scene-controls" role="group" aria-label="Fotos da abertura" hidden>
+          <span class="scene-counter" aria-hidden="true"><span>01</span><i></i>03</span>
+          <button type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+          <button type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          <span class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+        </div>
         <h1 class="hero-wordmark" id="titulo"><span>CAJU</span> <span>LIMÃO</span></h1>
         <div class="hero-copy">
-          <p class="hero-intro">Petiscos pra dividir, chopp gelado e uma mesa à sua espera na Asa Norte ou no Sudoeste.</p>
+          <p class="hero-intro">Petiscos pra dividir, chopp gelado e conversa que atravessa a tarde.</p>
           <div class="actions">
             <a class="button button-warm" href="cardapio.html" data-topic>Ver cardápio</a>
             <a class="button button-light-outline" href="unidades.html" data-topic>Fazer reserva</a>
           </div>
-          <a class="hero-gallery-link" href="#galeria-caju">Conheça o boteco <span aria-hidden="true">↓</span></a>
+          <a class="hero-gallery-link" href="#a-casa">Conheça o boteco <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section class="home-gallery" aria-labelledby="galeria-caju">
+    <div class="caju-ribbon">
+      <button type="button" aria-label="Pausar faixa animada" hidden></button>
+      <div class="ribbon-track" aria-hidden="true">
+        <span>Chopp gelado</span><span>Caipis da casa</span><span>Comida de boteco</span><span>Mesa cheia</span><span>Drinks autorais</span><span>Petiscos pra dividir</span>
+      </div>
+    </div>
+
+    <section id="a-casa" tabindex="-1" class="caju-story" aria-labelledby="galeria-caju">
+      <div class="wrap story-layout">
+        <div class="story-photo" data-reveal>
+          <img data-home-art class="story-table" src="assets/eventos/mesa.jpg" srcset="assets/eventos/mesa-600.webp 600w, assets/eventos/mesa-960.webp 960w" sizes="(max-width: 44rem) 85vw, 44vw" width="1080" height="1215" alt="Amigos em volta de uma mesa de petiscos entre as palmeiras" loading="lazy" decoding="async">
+          <img class="story-seal" src="assets/selo-180.webp" alt="" width="180" height="180" loading="lazy">
+        </div>
+        <div class="story-text" data-reveal>
+          <p class="caju-kicker">A casa</p>
+          <h2 id="galeria-caju" tabindex="-1">Tudo começou <em>na 202.</em></h2>
+          <p>Foi na Asa Norte, em Brasília, que a gente puxou as primeiras cadeiras. Vieram o Sudoeste e o Itaim Bibi, em São Paulo.</p>
+          <p>Em cada casa tem aquela mesa que começa com dois, ganha mais uma cadeira, junta com a do lado e, quando se vê, já virou uma turma.</p>
+          <a class="caju-link" href="#casas-caju">Escolha sua casa <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-gallery" aria-labelledby="na-mesa">
       <div class="wrap">
-        <h2 class="home-gallery-title" id="galeria-caju" tabindex="-1">Por dentro do Caju Limão</h2>
+        <div class="home-gallery-title">
+          <div>
+            <p class="caju-kicker">Os favoritos da casa</p>
+            <h2 id="na-mesa">Do balcão <em>pra mesa.</em></h2>
+          </div>
+          <nav class="menu-cities" aria-label="Cardápio por cidade">
+            <a class="caju-link" href="cardapio.html" data-topic>Cardápio de Brasília <span aria-hidden="true">↗</span></a>
+            <a class="caju-link" href="cardapio-sp.html" data-topic>Cardápio de São Paulo <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
         <div class="gallery-stack">
           <figure class="gallery-card gallery-card-food">
             <div class="gallery-photos">
@@ -188,6 +257,257 @@
       </div>
     </section>
 
+    <section class="caju-moments" aria-labelledby="moments-title">
+      <div class="wrap" data-reveal>
+        <p class="caju-kicker">A experiência</p>
+        <h2 id="moments-title">Qual é a <em>boa de hoje?</em></h2>
+        <div class="moment-picker" role="radiogroup" aria-label="Sugestões por ocasião">
+          <div class="moment">
+            <input type="radio" name="momento" id="momento-0" checked aria-describedby="sugestao-0">
+            <label for="momento-0">Almoço</label>
+            <article id="sugestao-0">
+              <img src="assets/menu/1523271.webp" alt="Arroz de Polvo e Camarões" loading="lazy" decoding="async">
+              <div>
+                <h3>Pra esticar o almoço</h3>
+                <p>Entre uma garfada e outra, o caldo de peixe dá o tom do nosso arroz de polvo e camarões. Vale pedir uma porção de rosbife com focaccia pra abrir a mesa.</p>
+                <a class="caju-link" href="#casas-caju">Escolher uma casa <span aria-hidden="true">↓</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="moment">
+            <input type="radio" name="momento" id="momento-1" aria-describedby="sugestao-1">
+            <label for="momento-1">Fim de tarde</label>
+            <article id="sugestao-1">
+              <img src="assets/menu/1523311.webp" alt="Mojito de Caju" loading="lazy" decoding="async">
+              <div>
+                <h3>Um brinde sem álcool</h3>
+                <p>Caju, hortelã, limão e água com gás vão no Mojito de Caju. Pra beliscar, peça a Pipoca de Coração com molho tarê.</p>
+                <a class="caju-link" href="#casas-caju">Escolher uma casa <span aria-hidden="true">↓</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="moment">
+            <input type="radio" name="momento" id="momento-2" aria-describedby="sugestao-2">
+            <label for="momento-2">Dia de jogo</label>
+            <article id="sugestao-2">
+              <img src="assets/menu/1523236.webp" alt="Pipoca de Coração" loading="lazy" decoding="async">
+              <div>
+                <h3>Torcida no Itaim</h3>
+                <p>Dia de jogo pede telão e um petisco que dá pra comer de olho no lance. No Itaim Bibi, a pedida é a Pipoca de Coração.</p>
+                <a class="caju-link" href="https://wa.me/5561991235072?text=Quais%20jogos%20v%C3%A3o%20passar%20no%20Itaim%20Bibi%3F">Consultar os jogos <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="moment">
+            <input type="radio" name="momento" id="momento-3" aria-describedby="sugestao-3">
+            <label for="momento-3">Fim de semana</label>
+            <article id="sugestao-3">
+              <img src="assets/menu/1523294.webp" alt="Feijoada à vontade" loading="lazy" decoding="async">
+              <div>
+                <h3>Feijoada em família</h3>
+                <p>Na versão magra, charque e paio. Na completa, entram também a calabresa e a costelinha. Escolha a sua e chame a família pra mesa.</p>
+                <a class="caju-link" href="#casas-caju">Escolher uma casa <span aria-hidden="true">↓</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="caju-occasions" aria-labelledby="ocasioes">
+      <div class="wrap">
+        <div class="feature-heading" data-reveal>
+          <p class="caju-kicker">Pra toda ocasião</p>
+          <h2 id="ocasioes">Tem motivo? Tem mesa <em>no Caju.</em></h2>
+          <p>Do almoço no meio da semana ao aniversário que junta amigos de várias épocas, tem lugar pra turma toda.</p>
+        </div>
+        <ul class="occasion-grid">
+          <li data-reveal>
+            <h3>Aniversário</h3>
+            <p>Chame os amigos e reserve a mesa. Cada pessoa pode abrir a própria comanda.</p>
+          </li>
+          <li data-reveal>
+            <h3>Fim de expediente</h3>
+            <p>Na Asa Norte e no Sudoeste, o <a href="cardapio.html#happy-hour" data-topic>happy hour</a> vai das 15h às 20h, todos os dias.</p>
+          </li>
+          <li data-reveal>
+            <h3>Almoço de trabalho</h3>
+            <p>Entre uma reunião e outra, junte a equipe para almoçar. No Itaim, o executivo vem com três acompanhamentos.</p>
+          </li>
+          <li data-reveal>
+            <h3>Despedida e reencontro</h3>
+            <p>Tem gente de partida ou de volta à cidade? Peça petiscos pra dividir e coloque a conversa em dia.</p>
+          </li>
+          <li data-reveal>
+            <h3>Jogo na tela</h3>
+            <p>No Itaim Bibi, tem telão pra torcer junto. <a href="https://wa.me/5561991235072?text=Quais%20jogos%20v%C3%A3o%20passar%20no%20Itaim%20Bibi%3F">Confira a programação</a> antes de sair.</p>
+          </li>
+          <li data-reveal>
+            <h3>Família no fim de semana</h3>
+            <p>A mesa de domingo começa com um pedido de torresmo e vai até a última colherada de sobremesa.</p>
+          </li>
+        </ul>
+        <div class="occasion-party" data-reveal>
+          <div>
+            <h3>Seu próximo evento pode ser no Caju!</h3>
+            <p>Simule o valor para o seu grupo em Brasília ou fale com a equipe de eventos do Itaim Bibi.</p>
+          </div>
+          <div class="actions">
+            <a class="button button-warm" href="eventos.html#menus" data-topic>Evento em Brasília</a>
+            <a class="button button-light-outline" href="https://cajulimaoeventos.netlify.app/">Evento em São Paulo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="caju-prizes" aria-labelledby="premiacoes">
+      <div class="wrap">
+        <div class="feature-heading" data-reveal>
+          <p class="caju-kicker">Reconhecimento</p>
+          <h2 id="premiacoes">O que começa na mesa cheia aparece <em>nas premiações.</em></h2>
+        </div>
+        <ul class="prize-list">
+          <li data-reveal>
+            <a href="https://www.prazeresdamesa.com.br/confira-os-vencedores-do-melhores-da-taca-2026/">
+              <span class="prize-year">2026</span>
+              <strong>Melhores da Taça · Prazeres da Mesa</strong>
+              <span>Melhor Bar do Centro-Oeste</span>
+              <span class="prize-source">Prazeres da Mesa <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://blogs.correiobraziliense.com.br/lianasabo/restaurantes-brilham-em-noite-do-premio-encontro-gastro-2026/">
+              <span class="prize-year">2026</span>
+              <strong>Encontro Gastrô Brasília</strong>
+              <span>Melhor Bar/Botequim</span>
+              <span class="prize-source">Correio Braziliense <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://www.correiobraziliense.com.br/cidades-df/2025/09/7254004-gastro-brasilia-2025-confira-todos-os-vencedores-do-premio.html">
+              <span class="prize-year">2025</span>
+              <strong>Encontro Gastrô Brasília</strong>
+              <span>Melhor Bar/Botequim</span>
+              <span class="prize-source">Correio Braziliense <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://veja.abril.com.br/comer-e-beber/brasilia/os-melhores-bares-de-brasilia-segundo-veja-comer-beber-2025-2026/">
+              <span class="prize-year">2025</span>
+              <strong>VEJA Brasília Comer & Beber</strong>
+              <span>Finalista, Bar Revelação</span>
+              <span class="prize-source">VEJA <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a href="https://www.revistaencontro.com.br/canal/encontro-brasilia/2024/10/confira-os-vencedores-da-encontro-gastro-o-melhor-de-brasilia-2024.html">
+              <span class="prize-year">2024</span>
+              <strong>Encontro Gastrô Brasília</strong>
+              <span>Novidade do Ano em Diversão</span>
+              <span class="prize-source">Revista Encontro <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="casas-caju" tabindex="-1" class="caju-locations" aria-labelledby="nossas-casas">
+      <div class="wrap">
+        <div class="feature-heading" data-reveal>
+          <p class="caju-kicker">Nossas casas</p>
+          <h2 id="nossas-casas" tabindex="-1">Escolha seu Caju <em>e chega mais!</em></h2>
+          <p>Vai reunir muita gente ou chegar na hora de maior movimento? Vale reservar. Se decidir vir de última hora, atendemos por ordem de chegada. Dá até pra abrir a comanda enquanto espera.</p>
+        </div>
+        <div class="house-list">
+          <article class="house-card" data-house="asa-norte" aria-labelledby="casa-asa-norte" data-reveal>
+            <img src="assets/unidades/asa-norte.jpg" alt="Fachada do Caju Limão 202 Norte" loading="lazy" decoding="async">
+            <div class="house-body">
+              <p class="house-city">Brasília · Asa Norte</p>
+              <h3 id="casa-asa-norte">202 Norte</h3>
+              <p class="house-address">CLN 202, Bloco A, Loja 3</p>
+              <dl class="house-hours" aria-label="Horários de 202 Norte">
+                <div><dt>Segunda a quarta</dt><dd>11h30–00h</dd></div>
+                <div><dt>Quinta a sábado</dt><dd>11h30–01h</dd></div>
+                <div><dt>Domingo</dt><dd>11h30–22h30</dd></div>
+              </dl>
+              <a class="house-happy" href="cardapio.html#happy-hour" data-topic>Happy hour <span>Todo dia, 15h–20h</span></a>
+              <div class="house-links">
+                <a class="button button-dark" href="https://reservation.getin.app/V1DmlV6G" aria-label="Reservar · 202 Norte">Reservar</a>
+                <a class="button button-outline" href="unidades.html#asa-norte" data-topic aria-label="Ver a casa · 202 Norte">Ver a casa</a>
+                <a class="button button-outline" href="cardapio.html" data-topic aria-label="Cardápio · 202 Norte">Cardápio</a>
+                <a class="button button-outline" href="delivery.html" data-topic aria-label="Delivery · 202 Norte">Delivery</a>
+                <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia" aria-label="Como chegar · 202 Norte">Como chegar</a>
+              </div>
+            </div>
+          </article>
+          <article class="house-card" data-house="sudoeste" aria-labelledby="casa-sudoeste" data-reveal>
+            <img src="assets/unidades/sudoeste.jpg" alt="Fachada do Caju Limão Sudoeste" loading="lazy" decoding="async">
+            <div class="house-body">
+              <p class="house-city">Brasília · SIG</p>
+              <h3 id="casa-sudoeste">Sudoeste</h3>
+              <p class="house-address">SIG Quadra 8, Lote 22</p>
+              <dl class="house-hours" aria-label="Horários de Sudoeste">
+                <div><dt>Segunda a quarta</dt><dd>11h30–00h</dd></div>
+                <div><dt>Quinta a sábado</dt><dd>11h30–01h</dd></div>
+                <div><dt>Domingo</dt><dd>11h30–22h30</dd></div>
+              </dl>
+              <a class="house-happy" href="cardapio.html#happy-hour" data-topic>Happy hour <span>Todo dia, 15h–20h</span></a>
+              <div class="house-links">
+                <a class="button button-dark" href="https://reservation.getin.app/jkvO2DP2" aria-label="Reservar · Sudoeste">Reservar</a>
+                <a class="button button-outline" href="unidades.html#sudoeste" data-topic aria-label="Ver a casa · Sudoeste">Ver a casa</a>
+                <a class="button button-outline" href="cardapio.html" data-topic aria-label="Cardápio · Sudoeste">Cardápio</a>
+                <a class="button button-outline" href="delivery.html" data-topic aria-label="Delivery · Sudoeste">Delivery</a>
+                <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia" aria-label="Como chegar · Sudoeste">Como chegar</a>
+              </div>
+            </div>
+          </article>
+          <article class="house-card" data-house="itaim-bibi" aria-labelledby="casa-itaim-bibi" data-reveal>
+            <img src="assets/unidades/itaim-bibi.jpg" alt="Fachada do Caju Limão Itaim Bibi" loading="lazy" decoding="async">
+            <div class="house-body">
+              <p class="house-city">São Paulo <span>Nova casa</span></p>
+              <h3 id="casa-itaim-bibi">Itaim Bibi</h3>
+              <p class="house-address">Rua Pedroso Alvarenga, 1111</p>
+              <dl class="house-hours" aria-label="Horários de Itaim Bibi">
+                <div><dt>Domingo a quarta</dt><dd>11h30–00h</dd></div>
+                <div><dt>Quinta a sábado</dt><dd>11h30–02h</dd></div>
+              </dl>
+              <div class="house-links">
+                <a class="button button-dark" href="https://reservation.getin.app/L6YMqj63" aria-label="Reservar · Itaim Bibi">Reservar</a>
+                <a class="button button-outline" href="unidades.html#itaim-bibi" data-topic aria-label="Ver a casa · Itaim Bibi">Ver a casa</a>
+                <a class="button button-outline" href="cardapio-sp.html" data-topic aria-label="Cardápio · Itaim Bibi">Cardápio</a>
+                <a class="button button-outline" href="https://link.botecocajulimao.com.br/delivery-itaim" aria-label="Delivery · Itaim Bibi">Delivery</a>
+                <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Pedroso+Alvarenga+1111+Itaim+Bibi+S%C3%A3o+Paulo" aria-label="Como chegar · Itaim Bibi">Como chegar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="wrap location-layout caju-questions" data-reveal>
+        <div>
+          <p class="caju-kicker">Antes de vir</p>
+          <h2>Dúvidas <em>frequentes</em></h2>
+        </div>
+        <div>
+          <details>
+            <summary>Preciso reservar uma mesa?</summary>
+            <p>Também atendemos por ordem de chegada. Para grupos ou horários de maior movimento, vale <a href="unidades.html" data-topic>reservar com antecedência</a>.</p>
+          </details>
+          <details>
+            <summary>Como comemoro meu aniversário?</summary>
+            <p>Para reunir os amigos, escolha a unidade e reserve uma mesa. Cada pessoa pode abrir sua comanda. Para uma festa maior, veja as opções de eventos em <a href="eventos.html" data-topic>Brasília</a> ou <a href="https://cajulimaoeventos.netlify.app/">São Paulo</a>.</p>
+          </details>
+          <details>
+            <summary>O que tem no Itaim Bibi?</summary>
+            <p>Tem varanda, telão para os jogos e espaço para eventos. Veja o <a href="cardapio-sp.html" data-topic>cardápio paulista</a> ou confira <a href="unidades.html#itaim-bibi" data-topic>como chegar e reservar</a>.</p>
+          </details>
+          <details>
+            <summary>Como faço um pedido em casa?</summary>
+            <p>Escolha o delivery de <a href="delivery.html" data-topic>Brasília</a> ou de <a href="https://link.botecocajulimao.com.br/delivery-itaim">São Paulo</a> e informe seu endereço para consultar a área de entrega.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="home-farewell" aria-labelledby="despedida">
       <div class="wrap">
         <h2 class="farewell-sign" id="despedida"><span>Boteco</span> Caju Limão</h2>
@@ -216,6 +536,9 @@
         <a href="unidades.html#sudoeste" data-topic>Sudoeste <span aria-hidden="true">↗</span>
           <small>SIG Quadra 8, Lote 22</small>
         </a>
+        <a href="unidades.html#itaim-bibi" data-topic>Itaim Bibi <span aria-hidden="true">↗</span>
+          <small>Rua Pedroso Alvarenga, 1111</small>
+        </a>
       </div>
       <div class="footer-contact">
         <h2>Fale com a gente</h2>
@@ -223,13 +546,16 @@
           <span>WhatsApp<small>(61) 99123-5072</small></span>
         </a>
         <a class="footer-instagram" href="https://instagram.com/botecocajulimao">
-          <span>Instagram<small>@botecocajulimao</small></span>
+          <span>Instagram · Brasília<small>@botecocajulimao</small></span>
+        </a>
+        <a class="footer-instagram" href="https://www.instagram.com/botecocajulimao.sp/">
+          <span>Instagram · São Paulo<small>@botecocajulimao.sp</small></span>
         </a>
       </div>
     </div>
     <div class="footer-base">
       <div class="wrap footer-meta">
-        <small>© 2026 Boteco Caju Limão · Brasília, DF</small>
+        <small>© 2026 Boteco Caju Limão · Brasília e São Paulo</small>
         <p>Se beber, não dirija. Bebidas alcoólicas só para maiores de 18 anos.</p>
         <a href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 760" fill="none" stroke="#87a66b" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="folha">
+      <path stroke-width="2" d="M0 0C5-47 21-118 95-170 154-213 223-205 241-154 265-80 164-18 93-8 55-2 26-6 0 0Z"/>
+      <path d="M2-1Q90-88 223-172M18-17Q29-77 78-154M42-39Q58-112 111-178M70-62Q88-130 148-193M103-88Q128-148 180-196M139-113Q162-159 206-188M174-137Q189-164 222-179M19-17Q81-18 120-14M45-42Q124-43 167-33M74-65Q155-65 195-53M104-88Q198-95 219-79M139-114Q213-120 235-106M176-138Q219-147 243-135"/>
+    </g>
+  </defs>
+  <g stroke-width="1.3">
+    <path d="M-8 660Q128 336 324 303M-2 669Q131 342 325 306M132 423Q150 377 146 278M151 394Q142 324 41 310"/>
+    <use href="#folha" transform="translate(148 371) rotate(-65) scale(1.15)"/>
+    <use href="#folha" transform="translate(148 373) rotate(-122) scale(.91)"/>
+    <use href="#folha" transform="translate(218 353) rotate(-17) scale(1.06)"/>
+    <use href="#folha" transform="translate(247 330) rotate(-58) scale(.54)"/>
+    <use href="#folha" transform="translate(127 443) rotate(67) scale(.78)"/>
+    <path stroke-width="2" d="M321 312C333 285 385 281 397 322 412 375 507 391 495 449 488 485 456 501 421 495 392 532 327 535 309 487 292 436 355 391 321 312Z"/>
+    <path d="M343 302Q380 311 375 357T343 437M395 355Q409 389 436 408T465 460M411 478Q394 489 373 488M340 412Q316 449 324 473M438 492Q430 513 401 517"/>
+    <path stroke-width="2" d="M408 508C401 510 382 519 379 540S400 581 427 578Q451 574 449 553C446 535 420 551 425 533Q438 509 420 501"/>
+    <path d="M389 529Q375 556 411 569M401 527Q391 555 423 562"/>
+    <use href="#folha" transform="translate(321 305) rotate(21) scale(.75)"/>
+  </g>
+</svg>

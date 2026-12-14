@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="48" viewBox="0 0 288 48">
+  <defs>
+    <g id="petal"><path d="M24 24C9 24 0 14 1 1 14 0 24 9 24 24Z"/><path d="M24 24 8 8" fill="none" stroke="#fbf4dc" stroke-width="1.5"/></g>
+    <g id="bloom"><use href="#petal"/><use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/><circle cx="24" cy="24" r="4" fill="#efb675"/></g>
+    <g id="check"><path d="M0 0h12v12H0zM12 12h12v12H12z"/></g>
+    <g id="tile"><use href="#check"/><use href="#check" x="24"/><use href="#check" y="24"/><use href="#check" x="24" y="24"/></g>
+  </defs>
+  <path fill="#fbf4dc" d="M0 0h288v48H0z"/>
+  <g fill="#29542c">
+    <use href="#bloom"/>
+    <path d="M48 24 72 0l24 24-24 24z"/>
+    <path fill="#fbf4dc" d="M58 24q14-1 14-15 1 14 14 15-13 1-14 15-1-14-14-15"/>
+    <g transform="translate(96 0)"><use href="#tile"/></g>
+    <g transform="translate(144 0)"><use href="#bloom"/></g>
+    <g transform="translate(192 0)">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="#29542c" stroke-width="2"/>
+      <path d="M24 8a16 16 0 1 0 .01 0M24 24" />
+      <path stroke="#fbf4dc" stroke-width="2" d="M24 6v36M6 24h36M11 11l26 26M11 37l26-26"/>
+    </g>
+    <g transform="translate(240 0)"><use href="#tile"/></g>
+  </g>
+</svg>

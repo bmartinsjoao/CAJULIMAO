@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="navigation.js" as="script">
-  <title>Cardápio | Boteco Caju Limão</title>
-  <meta name="description" content="Veja os petiscos, pratos, bebidas, sobremesas e produtos da lojinha do Boteco Caju Limão.">
+  <title>Cardápio de Brasília | Boteco Caju Limão</title>
+  <meta name="description" content="Consulte pratos e preços de Brasília ou acesse o cardápio da unidade do Itaim Bibi, em São Paulo.">
   <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html">
   <meta name="theme-color" content="#16290f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Boteco Caju Limão">
   <meta property="og:url" content="https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html">
-  <meta property="og:title" content="Cardápio | Boteco Caju Limão">
-  <meta property="og:description" content="Veja os petiscos, pratos, bebidas, sobremesas e produtos da lojinha do Boteco Caju Limão.">
+  <meta property="og:title" content="Cardápio de Brasília | Boteco Caju Limão">
+  <meta property="og:description" content="Consulte pratos e preços de Brasília ou acesse o cardápio da unidade do Itaim Bibi, em São Paulo.">
   <meta property="og:image" content="https://bmartinsjoao.github.io/CAJULIMAO/assets/hero.jpg">
   <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
     "@context": "https://schema.org",
     "@type": "Menu",
     "@id": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html#cardapio",
-    "name": "Cardápio do Boteco Caju Limão",
+    "name": "Cardápio do Boteco Caju Limão em Brasília",
     "url": "https://bmartinsjoao.github.io/CAJULIMAO/cardapio.html",
     "inLanguage": "pt-BR",
     "image": "https://bmartinsjoao.github.io/CAJULIMAO/assets/mesa-cardapio.webp"
@@ -58,6 +58,7 @@
             <ul class="card-nav-links">
               <li><a href="unidades.html#asa-norte" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Asa Norte</a></li>
               <li><a href="unidades.html#sudoeste" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Sudoeste</a></li>
+              <li><a href="unidades.html#itaim-bibi" data-topic><span class="card-nav-arrow" aria-hidden="true">↗</span>Itaim Bibi</a></li>
             </ul>
           </div>
           <div class="card-nav-card">
@@ -83,7 +84,11 @@
         <div class="menu-header" id="cardapio" tabindex="-1">
           <div class="menu-heading">
             <h1 id="cardapio-titulo" data-split-text="replay">Cardápio do boteco</h1>
-            <p>Petiscos pra dividir, pratos da casa e drinks para acompanhar.</p>
+            <p>Brasília · Asa Norte e Sudoeste</p>
+            <nav class="menu-switch" aria-label="Cidade do cardápio">
+              <a href="cardapio.html" aria-current="page">Brasília</a>
+              <a href="cardapio-sp.html" data-topic>São Paulo</a>
+            </nav>
           </div>
           <figure class="menu-photo" data-optional-photo>
             <img src="assets/mesa-cardapio.webp" srcset="assets/mesa-cardapio-720.webp 720w, assets/mesa-cardapio.webp 1080w" sizes="(max-width: 44rem) calc(100vw - 3rem), min(44vw, 32rem)" width="1080" height="720" alt="Mesa do Boteco Caju Limão com pratos para dividir e um drink" fetchpriority="high" decoding="async">
@@ -91,9 +96,10 @@
           </figure>
         </div>
 
-        <div class="menu-controls" id="menu-controls" hidden>
+        <div id="happy-hour" tabindex="-1"></div>
+        <div class="menu-controls" id="menu-controls" data-city="df" hidden>
           <div class="menu-search" role="search" aria-label="Busca no cardápio">
-            <label for="menu-query">Buscar no cardápio</label>
+            <label for="menu-query">Buscar no cardápio de Brasília</label>
             <div class="menu-search-field">
               <input id="menu-query" type="search" placeholder="Ex.: rabada, caju, feijoada" autocomplete="off" aria-controls="menu-results">
               <button type="button" id="menu-clear" class="menu-clear" hidden>Limpar</button>
@@ -141,6 +147,9 @@
         <a href="unidades.html#sudoeste" data-topic>Sudoeste <span aria-hidden="true">↗</span>
           <small>SIG Quadra 8, Lote 22</small>
         </a>
+        <a href="unidades.html#itaim-bibi" data-topic>Itaim Bibi <span aria-hidden="true">↗</span>
+          <small>Rua Pedroso Alvarenga, 1111</small>
+        </a>
       </div>
       <div class="footer-contact">
         <h2>Fale com a gente</h2>
@@ -148,13 +157,16 @@
           <span>WhatsApp<small>(61) 99123-5072</small></span>
         </a>
         <a class="footer-instagram" href="https://instagram.com/botecocajulimao">
-          <span>Instagram<small>@botecocajulimao</small></span>
+          <span>Instagram · Brasília<small>@botecocajulimao</small></span>
+        </a>
+        <a class="footer-instagram" href="https://www.instagram.com/botecocajulimao.sp/">
+          <span>Instagram · São Paulo<small>@botecocajulimao.sp</small></span>
         </a>
       </div>
     </div>
     <div class="footer-base">
       <div class="wrap footer-meta">
-        <small>© 2026 Boteco Caju Limão · Brasília, DF</small>
+        <small>© 2026 Boteco Caju Limão · Brasília e São Paulo</small>
         <p>Se beber, não dirija. Bebidas alcoólicas só para maiores de 18 anos.</p>
         <a href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
