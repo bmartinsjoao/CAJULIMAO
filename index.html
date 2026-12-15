@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="navigation.js" as="script">
+  <link rel="preload" href="navigation.js?v=20261214-1" as="script">
   <link rel="preload" as="image" imagesrcset="assets/eventos/brinde-600.webp 600w, assets/eventos/brinde-960.webp 960w" imagesizes="(max-width: 48rem) 100vw, 72vw" fetchpriority="high">
   <title>Boteco Caju Limão | Brasília e São Paulo</title>
   <meta name="description" content="Conheça o Boteco Caju Limão na Asa Norte, no Sudoeste e no Itaim Bibi. Veja os cardápios, reserve sua mesa, peça delivery ou organize um evento.">
@@ -19,11 +19,11 @@
   <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261215-2">
   <link rel="preload" href="assets/fonts/worksans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="script.js" defer></script>
-  <script src="home.js" defer></script>
+  <script src="script.js?v=20261215-1" defer></script>
+  <script src="home.js?v=20261215-1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,7 +121,7 @@
   </script>
 </head>
 <body id="top" data-page="inicio">
-  <script src="navigation.js"></script>
+  <script src="navigation.js?v=20261214-1"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -168,13 +168,7 @@
       <div class="hero-frame" data-scene="0">
         <img data-home-art class="hero-toast" src="assets/eventos/brinde.jpg" srcset="assets/eventos/brinde-600.webp 600w, assets/eventos/brinde-960.webp 960w" sizes="(max-width: 48rem) 100vw, 72vw" alt="Quatro amigas brindam com as jarrinhas do Caju Limão" width="1122" height="1402" fetchpriority="high">
         <img class="hero-image" loading="lazy" src="assets/home/fachada-entrada.jpg" srcset="assets/home/fachada-entrada-900.webp 900w, assets/home/fachada-entrada-1333.webp 1333w" sizes="100vw" alt="Fachada do Boteco Caju Limão com o letreiro iluminado entre palmeiras" width="1333" height="2000" decoding="async" fetchpriority="low" aria-hidden="true">
-        <div class="scene-controls" role="group" aria-label="Fotos da abertura" hidden>
-          <span class="scene-counter" aria-hidden="true"><span>01</span><i></i>03</span>
-          <button type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-          <button type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
-          <span class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
-        </div>
-        <h1 class="hero-wordmark" id="titulo"><span>CAJU</span> <span>LIMÃO</span></h1>
+        <h1 class="hero-wordmark" id="titulo"><span>CA<span class="wordmark-j">J</span>U</span> <span>LIMÃO</span></h1>
         <div class="hero-copy">
           <p class="hero-intro">Petiscos pra dividir, chopp gelado e conversa que atravessa a tarde.</p>
           <div class="actions">
@@ -186,10 +180,9 @@
       </div>
     </section>
 
-    <div class="caju-ribbon">
-      <button type="button" aria-label="Pausar faixa animada" hidden></button>
+    <div class="caju-ribbon" aria-hidden="true">
       <div class="ribbon-track" aria-hidden="true">
-        <span>Chopp gelado</span><span>Caipis da casa</span><span>Comida de boteco</span><span>Mesa cheia</span><span>Drinks autorais</span><span>Petiscos pra dividir</span>
+        <span>Chopp gelado</span><span>Drinks autorais</span><span>Caipis da casa</span><span>Petiscos pra dividir</span><span>Brasa acesa</span><span>Mesa cheia</span>
       </div>
     </div>
 
@@ -202,8 +195,8 @@
         <div class="story-text" data-reveal>
           <p class="caju-kicker">A casa</p>
           <h2 id="galeria-caju" tabindex="-1">Tudo começou <em>na 202.</em></h2>
-          <p>Foi na Asa Norte, em Brasília, que a gente puxou as primeiras cadeiras. Vieram o Sudoeste e o Itaim Bibi, em São Paulo.</p>
-          <p>Em cada casa tem aquela mesa que começa com dois, ganha mais uma cadeira, junta com a do lado e, quando se vê, já virou uma turma.</p>
+          <p>A primeira mesa do Caju ficava na 202 Norte, em Brasília. A gente abriu outra casa no Sudoeste e levou as jarrinhas até o Itaim Bibi, em São Paulo.</p>
+          <p>Na hora de pedir, a gente tem um costume. A pipoca de coração fica no meio da mesa. A caipi de caju com limão, que deu nome à casa, cada um pede a sua.</p>
           <a class="caju-link" href="#casas-caju">Escolha sua casa <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -213,8 +206,8 @@
       <div class="wrap">
         <div class="home-gallery-title">
           <div>
-            <p class="caju-kicker">Os favoritos da casa</p>
-            <h2 id="na-mesa">Do balcão <em>pra mesa.</em></h2>
+            <p class="caju-kicker">O que sai da cozinha e do bar</p>
+            <h2 id="na-mesa">Pra pedir <em>sem pressa.</em></h2>
           </div>
           <nav class="menu-cities" aria-label="Cardápio por cidade">
             <a class="caju-link" href="cardapio.html" data-topic>Cardápio de Brasília <span aria-hidden="true">↗</span></a>
@@ -249,8 +242,8 @@
               <img src="assets/home/fachada.webp" srcset="assets/home/fachada-720.webp 720w, assets/home/fachada.webp 1680w" sizes="auto, 100vw" alt="Fachada do Boteco Caju Limão de dia, com mesas ao ar livre" width="1680" height="1119" loading="lazy" decoding="async" fetchpriority="low">
             </div>
             <figcaption class="gallery-caption">
-              <h3>Boteco em Brasília</h3>
-              <p>Asa Norte e Sudoeste</p>
+              <h3>Três casas, um só Caju</h3>
+              <p>Asa Norte, Sudoeste e Itaim Bibi</p>
             </figcaption>
           </figure>
         </div>
@@ -259,101 +252,111 @@
 
     <section class="caju-moments" aria-labelledby="moments-title">
       <div class="wrap" data-reveal>
-        <p class="caju-kicker">A experiência</p>
+        <p class="caju-kicker">Dicas da casa</p>
         <h2 id="moments-title">Qual é a <em>boa de hoje?</em></h2>
         <div class="moment-picker" role="radiogroup" aria-label="Sugestões por ocasião">
           <div class="moment">
             <input type="radio" name="momento" id="momento-0" checked aria-describedby="sugestao-0">
-            <label for="momento-0">Almoço</label>
+            <label for="momento-0">Happy hour</label>
             <article id="sugestao-0">
-              <img src="assets/menu/1523271.webp" alt="Arroz de Polvo e Camarões" loading="lazy" decoding="async">
+              <img src="assets/menu/1523316.webp" alt="Chopp Brahma na tulipa" loading="lazy" decoding="async">
               <div>
-                <h3>Pra esticar o almoço</h3>
-                <p>Entre uma garfada e outra, o caldo de peixe dá o tom do nosso arroz de polvo e camarões. Vale pedir uma porção de rosbife com focaccia pra abrir a mesa.</p>
-                <a class="caju-link" href="#casas-caju">Escolher uma casa <span aria-hidden="true">↓</span></a>
+                <p class="moment-when">Brasília e São Paulo</p>
+                <h3>A primeira rodada</h3>
+                <p>Depois do expediente, vai de chopp na tulipa ou caipi na jarrinha? Em Brasília, o happy hour vai das 15h às 20h todos os dias. No Itaim, confira a carta de drinks da casa.</p>
+                <div class="actions">
+                  <a class="button button-warm" href="cardapio.html#happy-hour" data-topic>Happy hour em Brasília <span aria-hidden="true">↗</span></a>
+                  <a class="button button-warm" href="cardapio-sp.html#drinks" data-topic>Drinks no Itaim <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
           </div>
           <div class="moment">
             <input type="radio" name="momento" id="momento-1" aria-describedby="sugestao-1">
-            <label for="momento-1">Fim de tarde</label>
+            <label for="momento-1">Almoço</label>
             <article id="sugestao-1">
-              <img src="assets/menu/1523311.webp" alt="Mojito de Caju" loading="lazy" decoding="async">
+              <img src="assets/menu/1523265.webp" alt="Bife ancho executivo" loading="lazy" decoding="async">
               <div>
-                <h3>Um brinde sem álcool</h3>
-                <p>Caju, hortelã, limão e água com gás vão no Mojito de Caju. Pra beliscar, peça a Pipoca de Coração com molho tarê.</p>
-                <a class="caju-link" href="#casas-caju">Escolher uma casa <span aria-hidden="true">↓</span></a>
+                <p class="moment-when">Segunda a sexta, a partir das 11h30</p>
+                <h3>Um prato, três acompanhamentos</h3>
+                <p>Vai de ancho na brasa? Escolha três acompanhamentos. O executivo vai até as 18h em Brasília e até as 16h no Itaim, exceto em feriados e datas comemorativas.</p>
+                <div class="actions">
+                  <a class="button button-warm" href="cardapio.html#executivos" data-topic>Brasília <span aria-hidden="true">↗</span></a>
+                  <a class="button button-warm" href="cardapio-sp.html#executivos" data-topic>São Paulo <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
           </div>
           <div class="moment">
             <input type="radio" name="momento" id="momento-2" aria-describedby="sugestao-2">
-            <label for="momento-2">Dia de jogo</label>
+            <label for="momento-2">Feijoada</label>
             <article id="sugestao-2">
-              <img src="assets/menu/1523236.webp" alt="Pipoca de Coração" loading="lazy" decoding="async">
+              <img src="assets/menu/1523294.webp" alt="Feijoada com couve e torresmo" loading="lazy" decoding="async">
               <div>
-                <h3>Torcida no Itaim</h3>
-                <p>Dia de jogo pede telão e um petisco que dá pra comer de olho no lance. No Itaim Bibi, a pedida é a Pipoca de Coração.</p>
-                <a class="caju-link" href="https://wa.me/5561991235072?text=Quais%20jogos%20v%C3%A3o%20passar%20no%20Itaim%20Bibi%3F">Consultar os jogos <span aria-hidden="true">↗</span></a>
+                <p class="moment-when">FeijuCaju · À vontade</p>
+                <h3>Magra ou completa?</h3>
+                <p>Em Brasília, a feijoada sai de sexta a domingo, das 11h30 às 18h. No Itaim, às quartas e aos sábados, das 11h30 às 16h.</p>
+                <div class="actions">
+                  <a class="button button-warm" href="cardapio.html#feijoada" data-topic>Brasília <span aria-hidden="true">↗</span></a>
+                  <a class="button button-warm" href="cardapio-sp.html#feijoada" data-topic>São Paulo <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
           </div>
           <div class="moment">
             <input type="radio" name="momento" id="momento-3" aria-describedby="sugestao-3">
-            <label for="momento-3">Fim de semana</label>
+            <label for="momento-3">Dia de jogo</label>
             <article id="sugestao-3">
-              <img src="assets/menu/1523294.webp" alt="Feijoada à vontade" loading="lazy" decoding="async">
+              <img src="assets/menu/1523236.webp" alt="Pipoca de coração com molho tarê" loading="lazy" decoding="async">
               <div>
-                <h3>Feijoada em família</h3>
-                <p>Na versão magra, charque e paio. Na completa, entram também a calabresa e a costelinha. Escolha a sua e chame a família pra mesa.</p>
-                <a class="caju-link" href="#casas-caju">Escolher uma casa <span aria-hidden="true">↓</span></a>
+                <p class="moment-when">São Paulo · Itaim Bibi</p>
+                <h3>De olho no telão</h3>
+                <p>Peça a pipoca de coração com tarê pra dividir sem perder o lance. Antes de sair, confira com a equipe se o jogo do seu time vai passar.</p>
+                <div class="actions">
+                  <a class="button button-warm" href="https://wa.me/5561991235072?text=Quais%20jogos%20v%C3%A3o%20passar%20no%20Itaim%20Bibi%3F">Consultar a programação <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="moment">
+            <input type="radio" name="momento" id="momento-4" aria-describedby="sugestao-4">
+            <label for="momento-4">Aniversário</label>
+            <article id="sugestao-4">
+              <img src="assets/menu/1523298.webp" alt="Bolo de chocolate" loading="lazy" decoding="async">
+              <div>
+                <p class="moment-when">Nas três casas</p>
+                <h3>Quem vai cortar o bolo?</h3>
+                <p>Uma mesa grande, um bolo de chocolate e uma comanda pra cada um. Escolha a casa e reserve com antecedência pra sentar todo mundo junto.</p>
+                <div class="actions">
+                  <a class="button button-warm" href="unidades.html" data-topic>Reservar uma mesa <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="moment">
+            <input type="radio" name="momento" id="momento-5" aria-describedby="sugestao-5">
+            <label for="momento-5">Reencontro</label>
+            <article id="sugestao-5">
+              <img src="assets/menu/1523271.webp" alt="Arroz de polvo e camarões" loading="lazy" decoding="async">
+              <div>
+                <p class="moment-when">Pra dividir</p>
+                <h3>Duas colheres, uma travessa</h3>
+                <p>Faz tempo que vocês não se veem? Comecem pelo rosbife com focaccia. Quando a conversa virar jantar, peçam o arroz de polvo e camarões para dois.</p>
+                <div class="actions">
+                  <a class="button button-warm" href="cardapio.html#pratos" data-topic>Brasília <span aria-hidden="true">↗</span></a>
+                  <a class="button button-warm" href="cardapio-sp.html#pratos" data-topic>São Paulo <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </article>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="caju-occasions" aria-labelledby="ocasioes">
-      <div class="wrap">
-        <div class="feature-heading" data-reveal>
-          <p class="caju-kicker">Pra toda ocasião</p>
-          <h2 id="ocasioes">Tem motivo? Tem mesa <em>no Caju.</em></h2>
-          <p>Do almoço no meio da semana ao aniversário que junta amigos de várias épocas, tem lugar pra turma toda.</p>
-        </div>
-        <ul class="occasion-grid">
-          <li data-reveal>
-            <h3>Aniversário</h3>
-            <p>Chame os amigos e reserve a mesa. Cada pessoa pode abrir a própria comanda.</p>
-          </li>
-          <li data-reveal>
-            <h3>Fim de expediente</h3>
-            <p>Na Asa Norte e no Sudoeste, o <a href="cardapio.html#happy-hour" data-topic>happy hour</a> vai das 15h às 20h, todos os dias.</p>
-          </li>
-          <li data-reveal>
-            <h3>Almoço de trabalho</h3>
-            <p>Entre uma reunião e outra, junte a equipe para almoçar. No Itaim, o executivo vem com três acompanhamentos.</p>
-          </li>
-          <li data-reveal>
-            <h3>Despedida e reencontro</h3>
-            <p>Tem gente de partida ou de volta à cidade? Peça petiscos pra dividir e coloque a conversa em dia.</p>
-          </li>
-          <li data-reveal>
-            <h3>Jogo na tela</h3>
-            <p>No Itaim Bibi, tem telão pra torcer junto. <a href="https://wa.me/5561991235072?text=Quais%20jogos%20v%C3%A3o%20passar%20no%20Itaim%20Bibi%3F">Confira a programação</a> antes de sair.</p>
-          </li>
-          <li data-reveal>
-            <h3>Família no fim de semana</h3>
-            <p>A mesa de domingo começa com um pedido de torresmo e vai até a última colherada de sobremesa.</p>
-          </li>
-        </ul>
-        <div class="occasion-party" data-reveal>
+        <div class="occasion-party">
           <div>
-            <h3>Seu próximo evento pode ser no Caju!</h3>
-            <p>Simule o valor para o seu grupo em Brasília ou fale com a equipe de eventos do Itaim Bibi.</p>
+            <h3>Vai juntar mais gente?</h3>
+            <p>Pra uma despedida, um aniversário ou a festa da firma, combine o menu com a nossa equipe.</p>
           </div>
           <div class="actions">
-            <a class="button button-warm" href="eventos.html#menus" data-topic>Evento em Brasília</a>
+            <a class="button button-light-outline" href="eventos.html#menus" data-topic>Simular em Brasília</a>
             <a class="button button-light-outline" href="https://cajulimaoeventos.netlify.app/">Evento em São Paulo</a>
           </div>
         </div>
@@ -363,8 +366,8 @@
     <section class="caju-prizes" aria-labelledby="premiacoes">
       <div class="wrap">
         <div class="feature-heading" data-reveal>
-          <p class="caju-kicker">Reconhecimento</p>
-          <h2 id="premiacoes">O que começa na mesa cheia aparece <em>nas premiações.</em></h2>
+          <p class="caju-kicker">Prêmios e indicações</p>
+          <h2 id="premiacoes">Deu na <em>imprensa.</em></h2>
         </div>
         <ul class="prize-list">
           <li data-reveal>
@@ -415,8 +418,8 @@
       <div class="wrap">
         <div class="feature-heading" data-reveal>
           <p class="caju-kicker">Nossas casas</p>
-          <h2 id="nossas-casas" tabindex="-1">Escolha seu Caju <em>e chega mais!</em></h2>
-          <p>Vai reunir muita gente ou chegar na hora de maior movimento? Vale reservar. Se decidir vir de última hora, atendemos por ordem de chegada. Dá até pra abrir a comanda enquanto espera.</p>
+          <h2 id="nossas-casas" tabindex="-1">Onde a gente <em>se encontra?</em></h2>
+          <p>Duas casas em Brasília e uma em São Paulo. Escolha a sua pra ver o cardápio, traçar a rota ou reservar uma mesa.</p>
         </div>
         <div class="house-list">
           <article class="house-card" data-house="asa-norte" aria-labelledby="casa-asa-norte" data-reveal>
@@ -435,7 +438,7 @@
                 <a class="button button-dark" href="https://reservation.getin.app/V1DmlV6G" aria-label="Reservar · 202 Norte">Reservar</a>
                 <a class="button button-outline" href="unidades.html#asa-norte" data-topic aria-label="Ver a casa · 202 Norte">Ver a casa</a>
                 <a class="button button-outline" href="cardapio.html" data-topic aria-label="Cardápio · 202 Norte">Cardápio</a>
-                <a class="button button-outline" href="delivery.html" data-topic aria-label="Delivery · 202 Norte">Delivery</a>
+                <a class="button button-outline" href="delivery.html#brasilia" data-topic aria-label="Delivery · 202 Norte">Delivery</a>
                 <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia" aria-label="Como chegar · 202 Norte">Como chegar</a>
               </div>
             </div>
@@ -456,7 +459,7 @@
                 <a class="button button-dark" href="https://reservation.getin.app/jkvO2DP2" aria-label="Reservar · Sudoeste">Reservar</a>
                 <a class="button button-outline" href="unidades.html#sudoeste" data-topic aria-label="Ver a casa · Sudoeste">Ver a casa</a>
                 <a class="button button-outline" href="cardapio.html" data-topic aria-label="Cardápio · Sudoeste">Cardápio</a>
-                <a class="button button-outline" href="delivery.html" data-topic aria-label="Delivery · Sudoeste">Delivery</a>
+                <a class="button button-outline" href="delivery.html#brasilia" data-topic aria-label="Delivery · Sudoeste">Delivery</a>
                 <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia" aria-label="Como chegar · Sudoeste">Como chegar</a>
               </div>
             </div>
@@ -475,7 +478,7 @@
                 <a class="button button-dark" href="https://reservation.getin.app/L6YMqj63" aria-label="Reservar · Itaim Bibi">Reservar</a>
                 <a class="button button-outline" href="unidades.html#itaim-bibi" data-topic aria-label="Ver a casa · Itaim Bibi">Ver a casa</a>
                 <a class="button button-outline" href="cardapio-sp.html" data-topic aria-label="Cardápio · Itaim Bibi">Cardápio</a>
-                <a class="button button-outline" href="https://link.botecocajulimao.com.br/delivery-itaim" aria-label="Delivery · Itaim Bibi">Delivery</a>
+                <a class="button button-outline" href="delivery.html#sao-paulo" data-topic aria-label="Delivery · Itaim Bibi">Delivery</a>
                 <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Pedroso+Alvarenga+1111+Itaim+Bibi+S%C3%A3o+Paulo" aria-label="Como chegar · Itaim Bibi">Como chegar</a>
               </div>
             </div>
@@ -485,24 +488,25 @@
       <div class="wrap location-layout caju-questions" data-reveal>
         <div>
           <p class="caju-kicker">Antes de vir</p>
-          <h2>Dúvidas <em>frequentes</em></h2>
+          <h2>Ficou alguma <em>dúvida?</em></h2>
+          <a class="caju-link" href="https://wa.me/5561991235072">Falar com a equipe <span aria-hidden="true">↗</span></a>
         </div>
         <div>
           <details>
             <summary>Preciso reservar uma mesa?</summary>
-            <p>Também atendemos por ordem de chegada. Para grupos ou horários de maior movimento, vale <a href="unidades.html" data-topic>reservar com antecedência</a>.</p>
+            <p>Você pode vir sem reserva e abrir a comanda enquanto espera. Atendemos por ordem de chegada. Para grupos ou horários de maior movimento, vale <a href="unidades.html" data-topic>reservar com antecedência</a>.</p>
           </details>
           <details>
             <summary>Como comemoro meu aniversário?</summary>
             <p>Para reunir os amigos, escolha a unidade e reserve uma mesa. Cada pessoa pode abrir sua comanda. Para uma festa maior, veja as opções de eventos em <a href="eventos.html" data-topic>Brasília</a> ou <a href="https://cajulimaoeventos.netlify.app/">São Paulo</a>.</p>
           </details>
           <details>
-            <summary>O que tem no Itaim Bibi?</summary>
-            <p>Tem varanda, telão para os jogos e espaço para eventos. Veja o <a href="cardapio-sp.html" data-topic>cardápio paulista</a> ou confira <a href="unidades.html#itaim-bibi" data-topic>como chegar e reservar</a>.</p>
+            <summary>Dá pra assistir aos jogos no Itaim?</summary>
+            <p>Sim. O Itaim tem telão, varanda e espaço para eventos. Confirme a programação pelo WhatsApp. Veja o <a href="cardapio-sp.html" data-topic>cardápio paulista</a> ou confira <a href="unidades.html#itaim-bibi" data-topic>como chegar e reservar</a>.</p>
           </details>
           <details>
             <summary>Como faço um pedido em casa?</summary>
-            <p>Escolha o delivery de <a href="delivery.html" data-topic>Brasília</a> ou de <a href="https://link.botecocajulimao.com.br/delivery-itaim">São Paulo</a> e informe seu endereço para consultar a área de entrega.</p>
+            <p>Escolha o delivery de <a href="delivery.html#brasilia" data-topic>Brasília</a> ou de <a href="delivery.html#sao-paulo" data-topic>São Paulo</a> e informe seu endereço para consultar a área de entrega.</p>
           </details>
         </div>
       </div>
@@ -510,7 +514,7 @@
 
     <section class="home-farewell" aria-labelledby="despedida">
       <div class="wrap">
-        <h2 class="farewell-sign" id="despedida"><span>Boteco</span> Caju Limão</h2>
+        <h2 class="farewell-sign" id="despedida" aria-label="Boteco Caju Limão"><span>Boteco</span> Ca<span class="wordmark-j">j</span>u Limão</h2>
         <p>O Caju Limão não é só um bar, é um encontro. É o lugar onde cada brinde tem significado e cada cliente se torna parte da casa. Obrigado por dividir esse momento com a gente. <strong>Você é o que torna tudo isso especial.</strong></p>
       </div>
     </section>

@@ -18,10 +18,11 @@ test('Links, imagens, fontes e destinos locais respeitam maiúsculas e minúscul
     assert.equal(ids.length, new Set(ids).size, file);
     for (const [, attr, value] of html.matchAll(/\s(href|src|srcset)="([^"]+)"/g)) {
       if (/^https:/.test(value)) continue;
+      if (attr === 'href' && /^tel:\+[1-9]\d{7,14}$/.test(value)) continue;
       const urls = attr === 'srcset' ? value.split(',').map(v => v.trim().split(/\s/)[0]) : [value];
       for (const url of urls) {
         const [resource, hash] = url.split('#');
-        const target = resource || file;
+        const target = resource.split('?')[0] || file;
         assert(inventory.has(target), file + ' → ' + target);
         if (hash) assert(pages.get(target)?.includes('id="' + hash + '"'), file + ' → ' + url);
       }
@@ -63,6 +64,17 @@ for (const [i, menu] of menus.entries()) test('Preços e fotos do cardápio de '
       if (item.preview) assert(inventory.has(item.preview), item.name);
       if (!item.featured && !item.preview) assert(inventory.has(item.photo.replace('/menu/', '/menu/mini/')), item.name);
     }
+  }
+});
+
+test('Os links de entrega do Itaim levam à loja paulista nos dois aplicativos', () => {
+  const itaim = pages.get('delivery.html').split('id="sao-paulo"')[1].split('</article>')[0];
+  const links = Array.from(itaim.matchAll(/href="([^"]+)"/g), m => new URL(m[1].replaceAll('&amp;','&')));
+  assert(links.some(url => url.origin === 'https://www.ifood.com.br' && url.pathname.startsWith('/delivery/sao-paulo-sp/caju-limao---itaim-')));
+  assert(links.some(url => url.origin === 'https://h5.didiglobal.com' && url.searchParams.get('ddlCode') === 'ZWaBng'));
+  for (const file of ['index.html', 'unidades.html']) {
+    const card = pages.get(file).split('data-house="itaim-bibi"')[1].split('</article>')[0];
+    assert(card.includes('href="delivery.html#sao-paulo"'));
   }
 });
 

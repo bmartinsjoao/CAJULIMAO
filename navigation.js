@@ -293,8 +293,9 @@
       if (doc.querySelector('script[src="menu-sp.js"]') && typeof botecoMenuSP === 'undefined') {
         scriptPromises.push(loadScriptOnce('menu-sp.js'));
       }
-      if (doc.querySelector('script[src*="home.js"]') && typeof window.cajuInitHome !== 'function') {
-        scriptPromises.push(loadScriptOnce('home.js'));
+      const homeScript = doc.querySelector('script[src*="home.js"]');
+      if (homeScript && typeof window.cajuInitHome !== 'function') {
+        scriptPromises.push(loadScriptOnce(homeScript.getAttribute('src')));
       }
 
       const aborted = new Promise((_, reject) => {

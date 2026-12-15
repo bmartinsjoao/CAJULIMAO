@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="48" viewBox="0 0 288 48" fill="none" stroke="#d0e7a4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="tile"><rect x="1.5" y="1.5" width="45" height="45" rx="1"/><path d="M2 12Q10 12 12 2M36 2Q38 12 46 12M46 36Q38 36 36 46M12 46Q10 36 2 36"/></g>
+    <path id="leaf" d="M24 24Q8 23 5 5Q23 8 24 24L10 10"/>
+    <path id="petal" d="M24 24Q13 16 24 3Q35 16 24 24Z"/>
+  </defs>
+  <use href="#tile"/>
+  <path d="M24 13C16 7 12 15 13 20C14 29 17 35 24 34S34 27 35 19Q35 9 24 13ZM24 13Q24 7 29 6M24 11Q15 11 17 5Q23 5 24 11ZM25 34C32 32 30 42 23 41C16 40 20 35 23 37"/>
+  <g transform="translate(48)"><use href="#tile"/><path d="M20 9Q24 3 28 9Q41 13 38 27Q37 36 28 39Q24 45 20 39Q9 36 10 22Q11 12 20 9ZM17 18l2-2m4 5 1-2m5-4 1 2"/></g>
+  <g transform="translate(96)"><rect x="2" y="2" width="44" height="44"/><use href="#leaf"/><use href="#leaf" transform="rotate(90 24 24)"/><use href="#leaf" transform="rotate(180 24 24)"/><use href="#leaf" transform="rotate(270 24 24)"/><path d="M2 24Q24 24 24 2Q24 24 46 24Q24 24 24 46Q24 24 2 24Z"/></g>
+  <g transform="translate(144)"><use href="#tile"/><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="13"/><path d="M24 11V37M11 24H37M15 15L33 33M15 33L33 15"/></g>
+  <g transform="translate(192)"><use href="#tile"/><use href="#petal"/><use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(180 24 24)"/><use href="#petal" transform="rotate(270 24 24)"/><path d="M10 10L38 38M10 38L38 10"/></g>
+  <g transform="translate(240)"><rect x="2" y="2" width="44" height="44"/><path d="M2 24L24 2L46 24L24 46ZM2 2L46 46M2 46L46 2M12 24Q24 24 24 12Q24 24 36 24Q24 24 24 36Q24 24 12 24Z"/></g>
+</svg>

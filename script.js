@@ -167,9 +167,52 @@
     return options;
   }
 
-  function getSearchableSections(menu) {
+  // Os dois cardápios mantêm as seções originais do painel e do banco.
+  // Cada grupo visual usa apenas as seções disponíveis na cidade selecionada.
+  function menuTopics(menu) {
+    const topics = new Map();
+    let position = 0;
+    for (const group of menu) {
+      for (const section of group.sections) {
+        let { id, name } = group;
+        if (id === 'pratos') {
+          if (['Executivos','Sugestão do Caju'].includes(section.title)) {
+            id = 'executivos';
+            name = 'Executivos';
+          } else if (section.title === 'FeijuCaju') {
+            id = 'feijoada';
+            name = 'Feijoada';
+          }
+        } else if (id === 'drinks') {
+          if (section.title.startsWith('Doses ')) id = 'doses';
+          name = id === 'doses' ? 'Doses' : 'Drinks';
+        } else if (id === 'lojinha-do-caju') {
+          id = section.title === 'Empório' ? 'emporio' : 'cajuteria';
+          name = id === 'emporio' ? 'Empório' : 'Cajuteria';
+        } else if (id === 'cervejas') name = 'Cervejas';
+        if (!topics.has(id)) topics.set(id,{ id, name, sections:[], positions:[] });
+        topics.get(id).sections.push(section);
+        topics.get(id).positions.push(position++);
+      }
+    }
+    return [...topics.values()].filter(group => group.sections.some(s => s.items.length));
+  }
+
+  function categoryBanner(id, name) {
+    const titles = {
+      petiscos:'Petiscos de Boteco', executivos:'Almoço Executivo', pratos:'Pratos do Caju',
+      'sem-alcool':'Bebidas não alcoólicas', cervejas:'Chopp e Cerveja', vinhos:'Vinhos e Espumantes',
+      'happy-hour':'Happy Hour'
+    };
+    const heading = createElement('h2','category-banner');
+    heading.append(createElement('span','',titles[id] || name));
+    heading.dataset.banner = id;
+    return heading;
+  }
+
+  function getSearchableSections(menu, topics) {
     if (menuCache.has(menu)) return menuCache.get(menu);
-    const sections = menu.flatMap(({ id, sections }) => sections.map((section) => ({
+    const sections = topics.flatMap(({ id, sections }) => sections.map((section) => ({
       ...section,
       categoryId: id,
       items: section.items.map((item) => ({
@@ -201,10 +244,11 @@
 
     controls.dataset.menuReady = '1';
 
-    const happyHour = location.hash === '#happy-hour' && menu.find(c => c.id === 'happy-hour');
-    let selectedCategory = happyHour ? happyHour.id : menu[0].id;
+    const topics = menuTopics(menu);
+    const selected = topics.find(group => location.hash === '#' + group.id);
+    let selectedCategory = selected?.id || topics[0].id;
     let searchFrame;
-    const searchableSections = getSearchableSections(menu);
+    const searchableSections = getSearchableSections(menu,topics);
 
     function openMenuItem({ name, photo, description, prices }) {
       const image = createElement('img', 'menu-dialog-photo');
@@ -323,10 +367,11 @@
       ], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' });
     }
 
-    const categoryButtons = menu.map(({ id, name }, index) => {
+    const categoryButtons = topics.map(({ id, name, positions }, index) => {
       const button = createElement('button', 'menu-category');
       button.type = 'button';
       button.setAttribute('aria-controls', 'menu-results');
+      button.dataset.sections = positions.join(' ');
       button.style.setProperty('--category-index', index);
       const face = createElement('span', 'menu-category-face');
       face.append(createElement('span', 'menu-category-label', name));
@@ -342,7 +387,7 @@
         renderMenu();
       });
       categories.append(button);
-      return { id, button };
+      return { id, name, button };
     });
 
     function renderMenu() {
@@ -365,10 +410,13 @@
       clearSearch.hidden = !search.value;
 
       if (!isSearching) {
-        const featured = searchableSections
+        const active = categoryButtons.find(group => group.id === selectedCategory);
+        sections.append(categoryBanner(active.id, active.name));
+        const dishes = searchableSections
           .filter(({ categoryId }) => categoryId === selectedCategory)
-          .flatMap(({ items }) => items.filter(({ featured, photo }) => featured && photo));
-        if (featured.length) sections.append(createFeaturedGallery(featured));
+          .flatMap(({ items }) => items);
+        const featured = dishes.filter(({ featured, photo }) => featured && photo);
+        if (dishes.length > 1 && featured.length) sections.append(createFeaturedGallery(featured));
       }
 
       for (const { categoryId, title, note, items } of searchableSections) {
@@ -510,7 +558,39 @@
     receipt.hidden = false;
   }
 
+  function initSpotlight() {
+    const group = document.querySelector('.instagrams');
+    if (!group || group.dataset.ready) return;
+    group.dataset.ready = '1';
+    const cards = [...group.querySelectorAll('.spotlight-card')];
+    let frame;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      group.classList.remove('is-lit');
+    };
+    function illuminate({ clientX, clientY }) {
+      if (!motionAllowed.matches) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const bounds = cards.map(card => card.getBoundingClientRect());
+        cards.forEach((card, i) => {
+          card.style.setProperty('--spot-x', (clientX - bounds[i].left) + 'px');
+          card.style.setProperty('--spot-y', (clientY - bounds[i].top) + 'px');
+        });
+        group.classList.add('is-lit');
+      });
+    }
+    group.addEventListener('pointermove', illuminate);
+    group.addEventListener('pointerdown', illuminate);
+    group.addEventListener('pointerleave', reset);
+    group.addEventListener('pointercancel', reset);
+    group.addEventListener('pointerup', event => {
+      if (event.pointerType === 'touch') reset();
+    });
+  }
+
   function initPage() {
+    initSpotlight();
     initHeadings();
     initNav();
     initOptionalPhotos();

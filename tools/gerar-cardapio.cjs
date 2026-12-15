@@ -34,7 +34,7 @@ function renderMenu(menu, region='df') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,follow">
   <title>Cardápio em texto · ${city} | Boteco Caju Limão</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261215-2">
 </head>
 <body id="top">
   <main class="wrap text-menu">

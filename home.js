@@ -17,6 +17,7 @@
       const letters = Array.from(word.textContent, (character, index) => {
         const letter = document.createElement('span');
         letter.textContent = character;
+        if (character === 'J') letter.className = 'wordmark-j';
         letter.style.setProperty('--letter-index', index);
         return letter;
       });
@@ -24,56 +25,81 @@
     }
   }
 
+  let stopScenes;
   function initScenes() {
+    stopScenes?.();
     const frame = document.querySelector('.hero-frame');
-    if (!frame || frame.dataset.ready) return;
-    const controls = frame.querySelector('.scene-controls');
-    const [prev, next] = controls.querySelectorAll('button');
-    const count = controls.querySelector('.scene-counter span');
-    const message = controls.querySelector('[aria-live]');
+    if (!frame) return;
+
+    let timer;
+    let visible = true;
+    let locked = false;
     const toast = frame.querySelector('.hero-toast');
     const facade = frame.querySelector('.hero-image');
-    const table = document.querySelector('.story-table').cloneNode();
-    table.className = 'hero-table';
-    table.sizes = '(max-width: 48rem) 100vw, 72vw';
-    const scenes = [toast, facade, table];
-    let index = 0;
-
-    function change(step) {
-      index = (index + step + scenes.length) % scenes.length;
-      if (index === 2 && !table.isConnected) {
-        table.loading = 'eager';
-        frame.prepend(table);
-      }
+    const scenes = [toast, facade];
+    const existingTable = frame.querySelector('.hero-table');
+    if (existingTable) scenes.push(existingTable);
+    function show(index) {
       frame.dataset.scene = String(index);
-      count.textContent = String(index + 1).padStart(2, '0');
       scenes.forEach((photo, n) => photo.setAttribute('aria-hidden', String(n !== index)));
-      message.textContent = (index + 1) + ' de 3. ' + scenes[index].alt;
     }
-
-    prev.addEventListener('click', () => change(-1));
-    next.addEventListener('click', () => change(1));
-    controls.hidden = false;
-    frame.dataset.ready = '1';
+    function schedule() {
+      clearTimeout(timer);
+      if (locked || !visible || !motion.matches || document.hidden) return;
+      timer = setTimeout(() => {
+        if (!frame.isConnected) return;
+        if (!document.documentElement.classList.contains('is-loading')) {
+          const next = (Number(frame.dataset.scene) + 1) % 3;
+          if (next === 1 && scenes.length === 2) {
+            const table = document.querySelector('.story-table').cloneNode();
+            table.className = 'hero-table';
+            table.loading = 'eager';
+            table.sizes = '(max-width: 48rem) 100vw, 72vw';
+            table.setAttribute('aria-hidden', 'true');
+            frame.prepend(table);
+            scenes.push(table);
+          }
+          if (scenes[next]?.naturalWidth) show(next);
+          else if (next === 2) show(0);
+        }
+        schedule();
+      }, 5500);
+    }
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }) : null;
+    observer?.observe(frame);
+    const preview = () => {
+      locked = true;
+      clearTimeout(timer);
+      show(1);
+    };
+    frame.addEventListener('preview-facade', preview);
+    document.addEventListener('visibilitychange', schedule);
+    motion.addEventListener('change', schedule);
+    stopScenes = () => {
+      locked = true;
+      clearTimeout(timer);
+      observer?.disconnect();
+      frame.removeEventListener('preview-facade', preview);
+      document.removeEventListener('visibilitychange', schedule);
+      motion.removeEventListener('change', schedule);
+      stopScenes = null;
+    };
+    schedule();
   }
 
   function initRibbon() {
     const ribbon = document.querySelector('.caju-ribbon');
     if (!ribbon || ribbon.dataset.ready) return;
-    const track = ribbon.querySelector('.ribbon-track');
-    ribbon.append(track.cloneNode(true));
-    const toggle = ribbon.querySelector('button');
-    toggle.addEventListener('click', () => {
-      const paused = ribbon.classList.toggle('is-paused');
-      toggle.setAttribute('aria-label', paused ? 'Retomar faixa animada' : 'Pausar faixa animada');
-    });
-    toggle.hidden = false;
+    ribbon.append(ribbon.querySelector('.ribbon-track').cloneNode(true));
     ribbon.dataset.ready = '1';
   }
 
   function initReveals() {
-    if (!motion.matches) return;
     prepareWordmark();
+    if (!motion.matches) return;
     if (!('IntersectionObserver' in window)) return;
 
     revealObserver = new IntersectionObserver((entries, observer) => {
@@ -120,6 +146,7 @@
 
   function initHome() {
     revealObserver?.disconnect();
+    initScenes();
     galleryStack = document.querySelector('.gallery-stack');
     galleryCards = galleryStack ? [...galleryStack.children] : [];
     if (!galleryStack) {
@@ -133,7 +160,6 @@
       return;
     }
 
-    initScenes();
     initRibbon();
     initReveals();
     if (!listenersBound) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="preload" href="navigation.js" as="script">
+  <link rel="preload" href="navigation.js?v=20261214-1" as="script">
   <title>Unidades e reservas | Boteco Caju Limão</title>
   <meta name="description" content="Consulte os endereços e horários e reserve sua mesa no Boteco Caju Limão, na Asa Norte, no Sudoeste ou no Itaim Bibi.">
   <link rel="canonical" href="https://bmartinsjoao.github.io/CAJULIMAO/unidades.html">
@@ -18,13 +18,13 @@
   <meta property="og:image:alt" content="Fachada do Boteco Caju Limão iluminada à noite">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261215-2">
   <link rel="preload" href="assets/fonts/worksans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261215-1" defer></script>
 </head>
 <body id="top">
-  <script src="navigation.js"></script>
+  <script src="navigation.js?v=20261214-1"></script>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
@@ -69,70 +69,75 @@
   <main class="topic-page" id="conteudo" tabindex="-1">
     <section class="section section-tinted" id="reserva" tabindex="-1" aria-labelledby="unidades">
       <div class="wrap">
-        <h1 id="unidades" tabindex="-1">Unidades e reservas</h1>
-        <p class="section-intro">Escolha sua casa. Também recebemos por ordem de chegada, conforme a disponibilidade de mesas.</p>
+        <div class="feature-heading">
+          <p class="caju-kicker">Unidades e reservas</p>
+          <h1 id="unidades" tabindex="-1">Onde a gente <em>se encontra?</em></h1>
+          <p>Escolha a casa pra reservar sua mesa. Se vier sem reserva, a gente recebe por ordem de chegada, conforme a disponibilidade.</p>
+        </div>
         <nav class="unit-jump" aria-label="Ir para a unidade">
           <a href="#asa-norte">Asa Norte</a><a href="#sudoeste">Sudoeste</a><a href="#itaim-bibi">Itaim Bibi</a>
         </nav>
-        <div class="unit-grid">
-          <article class="unit-card" id="asa-norte" tabindex="-1" aria-labelledby="asa-norte-nome">
-            <p class="caju-kicker">Brasília · DF</p>
-            <h2 id="asa-norte-nome">Asa Norte</h2>
-            <p class="unit-address">CLN 202, Bloco A, Loja 3<br>Brasília — DF, 70832-515</p>
-            <p class="hours-label" id="asa-norte-horario">Horário de funcionamento</p>
-            <dl class="hours" aria-labelledby="asa-norte-horario">
+        <div class="house-list">
+          <article class="unit-card" id="asa-norte" data-house="asa-norte" tabindex="-1" aria-labelledby="asa-norte-nome">
+            <img src="assets/unidades/asa-norte.jpg" alt="Fachada do Caju Limão 202 Norte" decoding="async">
+            <div class="house-body">
+              <p class="house-city">Brasília · Asa Norte</p>
+              <h2 id="asa-norte-nome">Asa Norte</h2>
+              <p class="unit-address">CLN 202, Bloco A, Loja 3<br>Brasília — DF, 70832-515</p>
+              <dl class="hours" aria-label="Horários de funcionamento">
               <div><dt>Segunda a quarta</dt><dd>11h30–00h</dd></div>
               <div><dt>Quinta a sábado</dt><dd>11h30–01h</dd></div>
               <div><dt>Domingo</dt><dd>11h30–22h30</dd></div>
             </dl>
-            <div class="actions">
-              <a class="button button-dark" href="https://reservation.getin.app/V1DmlV6G" aria-label="Reservar mesa na Asa Norte">Reservar mesa</a>
-              <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia" aria-label="Como chegar à unidade Asa Norte">Como chegar</a>
+              <a class="house-happy" href="cardapio.html#happy-hour" data-topic>Happy hour <span>Todo dia, 15h–20h</span></a>
+              <div class="house-links">
+                <a class="button button-dark" href="https://reservation.getin.app/V1DmlV6G" aria-label="Reservar · 202 Norte">Reservar</a>
+                <a class="button button-outline" href="eventos.html" data-topic aria-label="Eventos · Asa Norte">Eventos</a>
+                <a class="button button-outline" href="cardapio.html" data-topic aria-label="Cardápio · 202 Norte">Cardápio</a>
+                <a class="button button-outline" href="delivery.html#brasilia" data-topic aria-label="Delivery · 202 Norte">Delivery</a>
+                <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Asa+Norte+CLN+202+Bras%C3%ADlia" aria-label="Como chegar · 202 Norte">Como chegar</a>
+              </div>
             </div>
-            <nav class="unit-links" aria-label="Serviços da unidade Asa Norte">
-              <a href="cardapio.html" data-topic>Cardápio</a>
-              <a href="delivery.html" data-topic>Delivery</a>
-              <a href="eventos.html" data-topic>Eventos</a>
-            </nav>
           </article>
-          <article class="unit-card" id="sudoeste" tabindex="-1" aria-labelledby="sudoeste-nome">
-            <p class="caju-kicker">Brasília · DF</p>
-            <h2 id="sudoeste-nome">Sudoeste</h2>
-            <p class="unit-address">SIG Quadra 8, Lote 22<br>Brasília — DF, 70610-480</p>
-            <p class="hours-label" id="sudoeste-horario">Horário de funcionamento</p>
-            <dl class="hours" aria-labelledby="sudoeste-horario">
+          <article class="unit-card" id="sudoeste" data-house="sudoeste" tabindex="-1" aria-labelledby="sudoeste-nome">
+            <img src="assets/unidades/sudoeste.jpg" alt="Fachada do Caju Limão Sudoeste" decoding="async">
+            <div class="house-body">
+              <p class="house-city">Brasília · SIG</p>
+              <h2 id="sudoeste-nome">Sudoeste</h2>
+              <p class="unit-address">SIG Quadra 8, Lote 22<br>Brasília — DF, 70610-480</p>
+              <dl class="hours" aria-label="Horários de funcionamento">
               <div><dt>Segunda a quarta</dt><dd>11h30–00h</dd></div>
               <div><dt>Quinta a sábado</dt><dd>11h30–01h</dd></div>
               <div><dt>Domingo</dt><dd>11h30–22h30</dd></div>
             </dl>
-            <div class="actions">
-              <a class="button button-dark" href="https://reservation.getin.app/jkvO2DP2" aria-label="Reservar mesa no Sudoeste">Reservar mesa</a>
-              <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia" aria-label="Como chegar à unidade Sudoeste">Como chegar</a>
+              <a class="house-happy" href="cardapio.html#happy-hour" data-topic>Happy hour <span>Todo dia, 15h–20h</span></a>
+              <div class="house-links">
+                <a class="button button-dark" href="https://reservation.getin.app/jkvO2DP2" aria-label="Reservar · Sudoeste">Reservar</a>
+                <a class="button button-outline" href="eventos.html" data-topic aria-label="Eventos · Sudoeste">Eventos</a>
+                <a class="button button-outline" href="cardapio.html" data-topic aria-label="Cardápio · Sudoeste">Cardápio</a>
+                <a class="button button-outline" href="delivery.html#brasilia" data-topic aria-label="Delivery · Sudoeste">Delivery</a>
+                <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boteco+Caju+Lim%C3%A3o+Sudoeste+SIG+Quadra+8+Bras%C3%ADlia" aria-label="Como chegar · Sudoeste">Como chegar</a>
+              </div>
             </div>
-            <nav class="unit-links" aria-label="Serviços da unidade Sudoeste">
-              <a href="cardapio.html" data-topic>Cardápio</a>
-              <a href="delivery.html" data-topic>Delivery</a>
-              <a href="eventos.html" data-topic>Eventos</a>
-            </nav>
           </article>
-          <article class="unit-card" id="itaim-bibi" tabindex="-1" aria-labelledby="itaim-bibi-nome">
-            <p class="caju-kicker">São Paulo · SP</p>
-            <h2 id="itaim-bibi-nome">Itaim Bibi</h2>
-            <p class="unit-address">Rua Pedroso Alvarenga, 1111<br>São Paulo — SP, 04531-012</p>
-            <p class="hours-label" id="itaim-bibi-horario">Horário de funcionamento</p>
-            <dl class="hours" aria-labelledby="itaim-bibi-horario">
+          <article class="unit-card" id="itaim-bibi" data-house="itaim-bibi" tabindex="-1" aria-labelledby="itaim-bibi-nome">
+            <img src="assets/unidades/itaim-bibi.jpg" alt="Fachada do Caju Limão Itaim Bibi" decoding="async">
+            <div class="house-body">
+              <p class="house-city">São Paulo <span>Nova casa</span></p>
+              <h2 id="itaim-bibi-nome">Itaim Bibi</h2>
+              <p class="unit-address">Rua Pedroso Alvarenga, 1111<br>São Paulo — SP, 04531-012</p>
+              <dl class="hours" aria-label="Horários de funcionamento">
               <div><dt>Domingo a quarta</dt><dd>11h30–00h</dd></div>
               <div><dt>Quinta a sábado</dt><dd>11h30–02h</dd></div>
             </dl>
-            <div class="actions">
-              <a class="button button-dark" href="https://reservation.getin.app/L6YMqj63" aria-label="Reservar mesa no Itaim Bibi">Reservar mesa</a>
-              <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Pedroso+Alvarenga+1111+Itaim+Bibi+S%C3%A3o+Paulo" aria-label="Como chegar à unidade Itaim Bibi">Como chegar</a>
+              <div class="house-links">
+                <a class="button button-dark" href="https://reservation.getin.app/L6YMqj63" aria-label="Reservar · Itaim Bibi">Reservar</a>
+                <a class="button button-outline" href="https://cajulimaoeventos.netlify.app/" aria-label="Eventos · Itaim Bibi">Eventos</a>
+                <a class="button button-outline" href="cardapio-sp.html" data-topic aria-label="Cardápio · Itaim Bibi">Cardápio</a>
+                <a class="button button-outline" href="delivery.html#sao-paulo" data-topic aria-label="Delivery · Itaim Bibi">Delivery</a>
+                <a class="button button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Pedroso+Alvarenga+1111+Itaim+Bibi+S%C3%A3o+Paulo" aria-label="Como chegar · Itaim Bibi">Como chegar</a>
+              </div>
             </div>
-            <nav class="unit-links" aria-label="Serviços do Itaim Bibi">
-              <a href="cardapio-sp.html" data-topic>Cardápio</a>
-              <a href="https://link.botecocajulimao.com.br/delivery-itaim">Delivery</a>
-              <a href="https://cajulimaoeventos.netlify.app/">Eventos</a>
-            </nav>
           </article>
         </div>
         <p class="unit-notice">Em feriados, os horários podem mudar. <a href="https://wa.me/5561991235072">Confirme pelo WhatsApp</a>.</p>
